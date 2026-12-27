@@ -1,0 +1,132 @@
+[
+ {
+  "id": "m08-couverture",
+  "titre": "Une machine qui part, prévient et s'éteint",
+  "note": "Annoncer les deux productions : la fiche d'automatisation et la base « Natura Fizz (exercice) ». Tout le module se fait avec des offres gratuites."
+ },
+ {
+  "id": "m08-cas-fictif",
+  "titre": "Des cafés inventés, un seul vrai email : le tien",
+  "note": "Dire pourquoi : on peut allumer une vraie automatisation parce que personne d'autre n'est au bout."
+ },
+ {
+  "id": "m08-trois-morceaux",
+  "titre": "Quand, alors, jamais",
+  "note": "Faire dire la phrase complète à voix haute par un élève. Le « jamais » manque presque toujours."
+ },
+ {
+  "id": "m08-regle-jugement",
+  "titre": "Peux-tu l'écrire sans « ça dépend » ?",
+  "note": "Demander un exemple pour chaque issue, tiré de Natura Fizz. Rappeler qu'une tâche peut se couper en deux."
+ },
+ {
+  "id": "m08-point-equilibre",
+  "titre": "Six semaines pour rembourser la fiche du lundi",
+  "note": "Ne pas donner les résultats du tableau des tâches : l'élève les calcule dans l'exercice. La fiche parfum se corrige à l'oral, après son calcul."
+ },
+ {
+  "id": "m08-int-outils",
+  "titre": "Le signal d'abord, l'outil ensuite",
+  "note": "Demander quels outils les élèves connaissent déjà, sans en juger aucun. Puis annoncer l'ordre de la partie : le signal, et seulement ensuite l'outil."
+ },
+ {
+  "id": "m08-signal-outil",
+  "titre": "Qui te dit « c'est le moment » ?",
+  "note": "Insister sur la dernière branche : sans trace écrite, aucun outil ne peut aider. Faire donner un exemple par branche avant de lire celui de la slide."
+ },
+ {
+  "id": "m08-compteurs",
+  "titre": "Chaque offre gratuite a un compteur",
+  "note": "Les chiffres bougent : rouvrir les pages avant le direct. Un passage raté compte aussi chez Airtable."
+ },
+ {
+  "id": "m08-int-lundi",
+  "titre": "Lundi, 8 h : personne devant l'écran",
+  "note": "Poser la question : si Claude hésite un lundi à 8 h, qui lui répond ? Personne. Toute la partie part de là."
+ },
+ {
+  "id": "m08-demande-courte",
+  "titre": "Ce que tu n'écris pas, Claude le choisit",
+  "note": "Résultat réel de notre essai. La première fiche était jolie : le défaut se voit le lundi suivant."
+ },
+ {
+  "id": "m08-cinq-blocs",
+  "titre": "Cinq blocs pour une demande qui tourne seule",
+  "note": "Faire repérer chaque bloc dans le texte de la leçon."
+ },
+ {
+  "id": "m08-a-la-main",
+  "titre": "Joue-la aujourd'hui, programme-la demain",
+  "note": "Le deuxième passage compte autant que le premier : il montre ce que fait la tâche quand il n'y a plus rien à dire."
+ },
+ {
+  "id": "m08-local-cloud",
+  "titre": "Tes fichiers sont chez toi, la tâche aussi",
+  "note": "Renvoyer au module Claude Code Desktop pour les boutons. Finir par Paused."
+ },
+ {
+  "id": "m08-int-airtable",
+  "titre": "Un tableau qui te prévient",
+  "note": "Vérifier que chacun a confirmé son adresse avant de continuer. Sans compte Airtable, on suit la partie sans la faire : l'exercice final s'en passe, Airtable n'y est qu'un bonus."
+ },
+ {
+  "id": "m08-base-fiche-vue",
+  "titre": "La vue cache des lignes, elle n'en supprime aucune",
+  "note": "Montrer la même table avec et sans filtre : le nombre total de fiches ne change pas. Annoncer que la vue servira de déclencheur."
+ },
+ {
+  "id": "m08-brancher-airtable",
+  "titre": "Claude prépare éteint, toi tu allumes",
+  "note": "Montrer où retirer l'accès : Integrations, puis Third-party integrations."
+ },
+ {
+  "id": "m08-lignes-propres",
+  "titre": "Trois défauts à chercher avant la machine",
+  "note": "Prendre des exemples autres que ceux du fichier des prospects : l'élève doit y trouver le doublon seul."
+ },
+ {
+  "id": "m08-entrer-dans-la-vue",
+  "titre": "Elle sonne quand on entre, pas quand on est assis",
+  "note": "C'est la question qui revient le plus : « j'ai allumé et rien n'est parti ». Réponse : la fiche était déjà dedans."
+ },
+ {
+  "id": "m08-un-destinataire",
+  "titre": "To, CC, BCC : relis les trois",
+  "note": "Faire lire les trois lignes à voix haute, une par une. Le BCC ne se voit pas dans l'email reçu. Rappeler que « test » ne veut pas dire « pour de faux »."
+ },
+ {
+  "id": "m08-eteint-allume",
+  "titre": "Éteinte : zéro email. Allumée : un seul",
+  "note": "La contre-épreuve sur OFF est ce qui rend le résultat sur ON crédible."
+ },
+ {
+  "id": "m08-int-brevo",
+  "titre": "L'email part chez quelqu'un d'autre",
+  "note": "Dire tout de suite que rien ne sera créé dans Brevo pendant ce module."
+ },
+ {
+  "id": "m08-prevenir-ecrire",
+  "titre": "Airtable te prévient, Brevo écrit aux gens",
+  "note": "Faire dire la différence en une phrase : l'un prévient l'équipe, l'autre écrit aux gens. Une liste achetée ou recopiée est refusée par Brevo."
+ },
+ {
+  "id": "m08-scenario",
+  "titre": "Une entrée, trois emails, une sortie",
+  "note": "La sortie part de chaque étape, pas seulement de la fin."
+ },
+ {
+  "id": "m08-int-exercice",
+  "titre": "À toi de jouer",
+  "note": "Dire que l'exercice se fait sans Airtable. Construire est un bonus."
+ },
+ {
+  "id": "m08-assistant",
+  "titre": "Cinq étapes, une question à la fois",
+  "note": "Montrer qu'on peut s'arrêter à tout moment et reprendre avec la même commande."
+ },
+ {
+  "id": "m08-exercice",
+  "titre": "Choisie, calculée, testée",
+  "note": "Ne donner aucun résultat avant la fin : trois nombres, un nom, un nombre de fiches. Ils sont à la fin de l'énoncé."
+ }
+]

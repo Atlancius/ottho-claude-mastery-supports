@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Claude + Automatisation : vue présentateur</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0B0A12; color: #F4F1FB; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+a { color: #C4B5FD; }
+button { font: inherit; color: inherit; background: #1D1A2B; border: 1px solid #4A4366; border-radius: 999px; padding: .5rem 1.1rem; cursor: pointer; }
+button:hover { background: #2A2540; }
+button:focus-visible, a:focus-visible { outline: 3px solid #FB923C; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+main { height: 100%; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 1rem 1.25rem; padding: 1rem 1.25rem; }
+header, footer { grid-column: 1 / -1; display: flex; gap: 1rem; align-items: center; }
+header h1 { font-size: 1.1rem; margin: 0; flex: 1; }
+.chrono { font-variant-numeric: tabular-nums; font-size: 1.7rem; font-weight: 600; color: #FDBA74; }
+#compteur { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.courante { min-height: 0; display: grid; align-items: start; }
+.cote { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1rem; min-height: 0; }
+.cote h2 { margin: 0 0 .5rem; font-size: .95rem; font-weight: 600; color: #BDB2DA; }
+.suivante { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1rem; } .suivante h2 { grid-column: 1 / -1; }
+.suivante p { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+.note { overflow: auto; background: #15121F; border: 1px solid #3A3452; border-radius: 12px; padding: 1.1rem 1.25rem; }
+#note { font-size: 1.45rem; line-height: 1.5; white-space: pre-wrap; }
+footer { justify-content: center; }
+@media (max-width: 820px) { main { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } header { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Claude + Automatisation : vue présentateur</h1>
+    <span id="compteur" aria-live="polite"></span>
+    <span class="chrono" id="chrono" role="timer" aria-label="Temps écoulé">00:00</span>
+  </header>
+  <div class="courante"><img id="courante" alt=""></div>
+  <div class="cote">
+    <section class="suivante"><h2>Ensuite</h2><img id="suivante" alt=""><p id="titre-suivant"></p></section>
+    <section class="note" tabindex="0" aria-label="Note"><h2>Note</h2><div id="note"></div></section>
+  </div>
+  <footer>
+    <button id="prec" aria-label="Slide précédente">&larr;</button>
+    <button id="suiv" aria-label="Slide suivante">&rarr;</button>
+    <button id="raz">Remettre le chrono à zéro</button>
+    <a href="index.html" target="ottho-diapo">Ouvrir le diaporama</a>
+  </footer>
+</main>
+<script>
+const SLIDES = [{"src": "slides/m08-couverture.webp", "titre": "Une machine qui part, prévient et s'éteint", "note": "Annoncer les deux productions : la fiche d'automatisation et la base « Natura Fizz (exercice) ». Tout le module se fait avec des offres gratuites."}, {"src": "slides/m08-cas-fictif.webp", "titre": "Des cafés inventés, un seul vrai email : le tien", "note": "Dire pourquoi : on peut allumer une vraie automatisation parce que personne d'autre n'est au bout."}, {"src": "slides/m08-trois-morceaux.webp", "titre": "Quand, alors, jamais", "note": "Faire dire la phrase complète à voix haute par un élève. Le « jamais » manque presque toujours."}, {"src": "slides/m08-regle-jugement.webp", "titre": "Peux-tu l'écrire sans « ça dépend » ?", "note": "Demander un exemple pour chaque issue, tiré de Natura Fizz. Rappeler qu'une tâche peut se couper en deux."}, {"src": "slides/m08-point-equilibre.webp", "titre": "Six semaines pour rembourser la fiche du lundi", "note": "Ne pas donner les résultats du tableau des tâches : l'élève les calcule dans l'exercice. La fiche parfum se corrige à l'oral, après son calcul."}, {"src": "slides/m08-int-outils.webp", "titre": "Le signal d'abord, l'outil ensuite", "note": "Demander quels outils les élèves connaissent déjà, sans en juger aucun. Puis annoncer l'ordre de la partie : le signal, et seulement ensuite l'outil."}, {"src": "slides/m08-signal-outil.webp", "titre": "Qui te dit « c'est le moment » ?", "note": "Insister sur la dernière branche : sans trace écrite, aucun outil ne peut aider. Faire donner un exemple par branche avant de lire celui de la slide."}, {"src": "slides/m08-compteurs.webp", "titre": "Chaque offre gratuite a un compteur", "note": "Les chiffres bougent : rouvrir les pages avant le direct. Un passage raté compte aussi chez Airtable."}, {"src": "slides/m08-int-lundi.webp", "titre": "Lundi, 8 h : personne devant l'écran", "note": "Poser la question : si Claude hésite un lundi à 8 h, qui lui répond ? Personne. Toute la partie part de là."}, {"src": "slides/m08-demande-courte.webp", "titre": "Ce que tu n'écris pas, Claude le choisit", "note": "Résultat réel de notre essai. La première fiche était jolie : le défaut se voit le lundi suivant."}, {"src": "slides/m08-cinq-blocs.webp", "titre": "Cinq blocs pour une demande qui tourne seule", "note": "Faire repérer chaque bloc dans le texte de la leçon."}, {"src": "slides/m08-a-la-main.webp", "titre": "Joue-la aujourd'hui, programme-la demain", "note": "Le deuxième passage compte autant que le premier : il montre ce que fait la tâche quand il n'y a plus rien à dire."}, {"src": "slides/m08-local-cloud.webp", "titre": "Tes fichiers sont chez toi, la tâche aussi", "note": "Renvoyer au module Claude Code Desktop pour les boutons. Finir par Paused."}, {"src": "slides/m08-int-airtable.webp", "titre": "Un tableau qui te prévient", "note": "Vérifier que chacun a confirmé son adresse avant de continuer. Sans compte Airtable, on suit la partie sans la faire : l'exercice final s'en passe, Airtable n'y est qu'un bonus."}, {"src": "slides/m08-base-fiche-vue.webp", "titre": "La vue cache des lignes, elle n'en supprime aucune", "note": "Montrer la même table avec et sans filtre : le nombre total de fiches ne change pas. Annoncer que la vue servira de déclencheur."}, {"src": "slides/m08-brancher-airtable.webp", "titre": "Claude prépare éteint, toi tu allumes", "note": "Montrer où retirer l'accès : Integrations, puis Third-party integrations."}, {"src": "slides/m08-lignes-propres.webp", "titre": "Trois défauts à chercher avant la machine", "note": "Prendre des exemples autres que ceux du fichier des prospects : l'élève doit y trouver le doublon seul."}, {"src": "slides/m08-entrer-dans-la-vue.webp", "titre": "Elle sonne quand on entre, pas quand on est assis", "note": "C'est la question qui revient le plus : « j'ai allumé et rien n'est parti ». Réponse : la fiche était déjà dedans."}, {"src": "slides/m08-un-destinataire.webp", "titre": "To, CC, BCC : relis les trois", "note": "Faire lire les trois lignes à voix haute, une par une. Le BCC ne se voit pas dans l'email reçu. Rappeler que « test » ne veut pas dire « pour de faux »."}, {"src": "slides/m08-eteint-allume.webp", "titre": "Éteinte : zéro email. Allumée : un seul", "note": "La contre-épreuve sur OFF est ce qui rend le résultat sur ON crédible."}, {"src": "slides/m08-int-brevo.webp", "titre": "L'email part chez quelqu'un d'autre", "note": "Dire tout de suite que rien ne sera créé dans Brevo pendant ce module."}, {"src": "slides/m08-prevenir-ecrire.webp", "titre": "Airtable te prévient, Brevo écrit aux gens", "note": "Faire dire la différence en une phrase : l'un prévient l'équipe, l'autre écrit aux gens. Une liste achetée ou recopiée est refusée par Brevo."}, {"src": "slides/m08-scenario.webp", "titre": "Une entrée, trois emails, une sortie", "note": "La sortie part de chaque étape, pas seulement de la fin."}, {"src": "slides/m08-int-exercice.webp", "titre": "À toi de jouer", "note": "Dire que l'exercice se fait sans Airtable. Construire est un bonus."}, {"src": "slides/m08-assistant.webp", "titre": "Cinq étapes, une question à la fois", "note": "Montrer qu'on peut s'arrêter à tout moment et reprendre avec la même commande."}, {"src": "slides/m08-exercice.webp", "titre": "Choisie, calculée, testée", "note": "Ne donner aucun résultat avant la fin : trois nombres, un nom, un nombre de fiches. Ils sont à la fin de l'énoncé."}];
+const canal = "BroadcastChannel" in window ? new BroadcastChannel("ottho-mastery-08") : null;
+const el = (id) => document.getElementById(id);
+const depuisAdresse = () => { const n = parseInt(location.hash.slice(1), 10); return n >= 1 && n <= SLIDES.length ? n - 1 : 0; };
+let i = depuisAdresse();
+function aller(n, diffuser = true) {
+  i = Math.max(0, Math.min(SLIDES.length - 1, n));
+  history.replaceState(null, "", "#" + (i + 1));
+  afficher();
+  if (diffuser) canal?.postMessage({ i });
+}
+function image(cible, s) { cible.src = s.src; cible.alt = s.titre; }
+function precharger() { for (const n of [i + 1, i + 2, i - 1]) if (SLIDES[n]) new Image().src = SLIDES[n].src; }
+if (canal) {
+  canal.onmessage = ({ data }) => {
+    if (data.demande) canal.postMessage({ i });
+    else if (Number.isInteger(data.i)) aller(data.i, false);
+  };
+  if (!location.hash) canal.postMessage({ demande: true }); // une fenêtre ouverte en cours de route rejoint l'autre
+}
+addEventListener("hashchange", () => aller(depuisAdresse()));
+addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === " " && e.target.closest("button, a")) return; // Espace active le bouton choisi au clavier
+  const pas = { ArrowRight: i + 1, ArrowDown: i + 1, PageDown: i + 1, " ": e.shiftKey ? i - 1 : i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, PageUp: i - 1, Home: 0, End: SLIDES.length - 1 }[e.key];
+  if (pas === undefined) return;
+  e.preventDefault();
+  aller(pas);
+});
+el("prec").onclick = () => aller(i - 1);
+el("suiv").onclick = () => aller(i + 1);
+function afficher() {
+  const s = SLIDES[i], n = SLIDES[i + 1];
+  image(el("courante"), s);
+  el("suivante").hidden = !n;
+  if (n) image(el("suivante"), n);
+  el("titre-suivant").textContent = n ? n.titre : "Fin du module.";
+  el("note").textContent = s.note;
+  el("compteur").textContent = (i + 1) + " / " + SLIDES.length;
+  document.title = "Notes " + (i + 1) + ". " + s.titre;
+  precharger();
+}
+let debut = Date.now();
+const heure = () => { const s = Math.floor((Date.now() - debut) / 1000), d = (v) => String(v).padStart(2, "0"); el("chrono").textContent = (s >= 3600 ? Math.floor(s / 3600) + ":" : "") + d(Math.floor(s / 60) % 60) + ":" + d(s % 60); };
+el("raz").onclick = () => { debut = Date.now(); heure(); };
+setInterval(heure, 500);
+afficher();
+</script>
+</body>
+</html>
