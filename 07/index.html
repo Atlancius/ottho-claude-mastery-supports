@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Claude + Blog</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0B0A12; color: #F4F1FB; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+a { color: #C4B5FD; }
+button { font: inherit; color: inherit; background: #1D1A2B; border: 1px solid #4A4366; border-radius: 999px; padding: .5rem 1.1rem; cursor: pointer; }
+button:hover { background: #2A2540; }
+button:focus-visible, a:focus-visible { outline: 3px solid #FB923C; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+main { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.scene { display: grid; place-items: center; min-height: 0; padding: 1rem 1rem 0; }
+.scene img { width: 100%; height: 100%; cursor: pointer; }
+.barre { display: flex; gap: .75rem; align-items: center; justify-content: center; padding: .7rem 1rem; }
+.compteur { min-width: 5.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.plein .barre { display: none; } .plein .scene { padding: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="sr">Claude + Blog</h1>
+  <div class="scene"><img id="slide" alt=""></div>
+  <nav class="barre" aria-label="Navigation des slides">
+    <button id="prec" aria-label="Slide précédente">&larr;</button>
+    <span class="compteur" id="compteur" aria-live="polite"></span>
+    <button id="suiv" aria-label="Slide suivante">&rarr;</button>
+    <button id="plein">Plein écran (F)</button>
+    <a href="presenter.html" target="ottho-presentateur">Vue présentateur</a>
+  </nav>
+</main>
+<script>
+const SLIDES = [{"src": "slides/m07-couverture.webp", "titre": "Un article que tu peux prouver", "note": "Annoncer le résultat : deux articles dont chaque nombre a une source. Rien ne part en ligne."}, {"src": "slides/m07-cas-fictif.webp", "titre": "Sabote ton propre article", "note": "Rappeler pourquoi le cas est inventé : on abîme un texte pour apprendre ce qu'un contrôle laisse passer."}, {"src": "slides/m07-chaine.webp", "titre": "Du sujet à la page, en quatre fichiers", "note": "Montrer que l'écriture n'arrive qu'à la troisième étape."}, {"src": "slides/m07-int-sujets.webp", "titre": "Choisir ses sujets", "note": "Vérifier que tout le monde a son dossier site/ ou le dossier de reprise."}, {"src": "slides/m07-installer.webp", "titre": "Deux commandes, une seule fois", "note": "Zéro serveur MCP : le plugin ne branche aucun compte. Le hook est le garde-fou."}, {"src": "slides/m07-une-question.webp", "titre": "Une question, une page", "note": "La slide ne donne pas la réponse du geste : laisser le groupe chercher le doublon dans les six idées de fabrication."}, {"src": "slides/m07-premiere-page.webp", "titre": "La première page te répond", "note": "Faire la recherche en direct. Les résultats changent selon le lieu et le jour : c'est normal, le dire."}, {"src": "slides/m07-cocon.webp", "titre": "Une mère, des filles, des petites-filles", "note": "Cocon de notre essai : cinq rubriques, dix-neuf articles. Celui de chacun sera différent."}, {"src": "slides/m07-int-faits.webp", "titre": "Rassembler les faits", "note": "Question au groupe : qui a déjà recopié un chiffre donné par une IA sans le vérifier ?"}, {"src": "slides/m07-chiffre-invente.webp", "titre": "« Dans quel document l'as-tu lu ? »", "note": "Réponses réelles de notre essai. L'avertissement de Claude était sous le paragraphe : il se perd au copier-coller."}, {"src": "slides/m07-base-de-faits.webp", "titre": "Trois statuts, aucun « il paraît »", "note": "Une quantité de recette est un fait aussi : huit framboises, il faut les avoir goûtées."}, {"src": "slides/m07-trois-questions.webp", "titre": "Ouvre la source : trois questions", "note": "Faire chercher un mot avec Ctrl+F ou Cmd+F sur une vraie source, en direct."}, {"src": "slides/m07-int-ecrire.webp", "titre": "Écrire, contrôler, relire", "note": "Vérifier que la question du plan attend à l'écran chez chacun."}, {"src": "slides/m07-six-lignes.webp", "titre": "Six lignes avant le texte", "note": "Insister sur les faits qui manquent. Un manque annoncé vaut mieux qu'un nombre inventé."}, {"src": "slides/m07-premier-paragraphe.webp", "titre": "Réponds d'abord, raconte ensuite", "note": "Ne pas dévoiler que cette phrase a un défaut : l'eau gazeuse n'a pas de sirop. L'audit le trouvera plus loin."}, {"src": "slides/m07-controle-refuse.webp", "titre": "Deux phrases, deux refus", "note": "Faire deviner les refus avant de montrer la réponse."}, {"src": "slides/m07-controle-et-toi.webp", "titre": "Le script compte, toi tu comprends", "note": "Phrase testée : le contrôle n'a rien dit. Demander d'autres exemples au groupe."}, {"src": "slides/m07-texte-et-page.webp", "titre": "Corrige le texte, jamais la page", "note": "Une correction faite dans la page disparaît sans prévenir."}, {"src": "slides/m07-int-trouve.webp", "titre": "Être trouvé, être cité", "note": "Annoncer que la page restera invisible, et que c'est voulu."}, {"src": "slides/m07-resultat-google.webp", "titre": "Trois lignes décident du clic", "note": "Résultat de recherche dessiné, avec trois repères : slug, titre, description. Source : pages Google sur les liens de titre et les extraits, lues le 27 décembre 2026."}, {"src": "slides/m07-noindex.webp", "titre": "Deux endroits, et Google n'affiche rien", "note": "Faire écrire tout de suite la ligne dans reemploi.md."}, {"src": "slides/m07-trois-niveaux.webp", "titre": "Bloquant, à corriger, conseil", "note": "Dans notre essai : zéro défaut pour le script, cinq points à la relecture de Claude."}, {"src": "slides/m07-ia-trois-etapes.webp", "titre": "Elle cherche, elle ouvre, elle reprend", "note": "Dans notre essai, une question en français a lancé aussi une recherche en anglais."}, {"src": "slides/m07-aide-ou-pas.webp", "titre": "Ce qui aide, ce que Google ignore", "note": "Source : guide de Google sur l'IA générative dans la recherche, lu le 27 décembre 2026. Il parle de Google, pas des autres IA. Les faux avis, eux, sont interdits en France."}, {"src": "slides/m07-int-vrai-blog.webp", "titre": "Facultatif : ton vrai blog", "note": "Ce chapitre se saute en direct si le temps manque. L'exercice de fin n'en dépend pas."}, {"src": "slides/m07-un-brouillon.webp", "titre": "Ton rythme, c'est ta relecture", "note": "Faire calculer à chacun son nombre de semaines, avec ses minutes réelles."}, {"src": "slides/m07-fichiers-ou-ghost.webp", "titre": "Des fichiers, ou Ghost", "note": "Ne pas afficher les prix à l'écran : ils changent. Renvoyer à la leçon."}, {"src": "slides/m07-appel-ghost.webp", "titre": "L'appel que Ghost aurait reçu", "note": "Demander quel champ empêche la mise en ligne. Réponse : status."}, {"src": "slides/m07-int-exercice.webp", "titre": "À toi de jouer", "note": "Quarante minutes environ. Rappeler la session neuve."}, {"src": "slides/m07-exercice.webp", "titre": "Quatre défauts, trois refus", "note": "Faire écrire le pronostic avant de lancer le contrôle."}];
+const canal = "BroadcastChannel" in window ? new BroadcastChannel("ottho-mastery-07") : null;
+const el = (id) => document.getElementById(id);
+const depuisAdresse = () => { const n = parseInt(location.hash.slice(1), 10); return n >= 1 && n <= SLIDES.length ? n - 1 : 0; };
+let i = depuisAdresse();
+function aller(n, diffuser = true) {
+  i = Math.max(0, Math.min(SLIDES.length - 1, n));
+  history.replaceState(null, "", "#" + (i + 1));
+  afficher();
+  if (diffuser) canal?.postMessage({ i });
+}
+function image(cible, s) { cible.src = s.src; cible.alt = s.titre; }
+function precharger() { for (const n of [i + 1, i + 2, i - 1]) if (SLIDES[n]) new Image().src = SLIDES[n].src; }
+if (canal) {
+  canal.onmessage = ({ data }) => {
+    if (data.demande) canal.postMessage({ i });
+    else if (Number.isInteger(data.i)) aller(data.i, false);
+  };
+  if (!location.hash) canal.postMessage({ demande: true }); // une fenêtre ouverte en cours de route rejoint l'autre
+}
+addEventListener("hashchange", () => aller(depuisAdresse()));
+addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === " " && e.target.closest("button, a")) return; // Espace active le bouton choisi au clavier
+  const pas = { ArrowRight: i + 1, ArrowDown: i + 1, PageDown: i + 1, " ": e.shiftKey ? i - 1 : i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, PageUp: i - 1, Home: 0, End: SLIDES.length - 1 }[e.key];
+  if (pas === undefined) return;
+  e.preventDefault();
+  aller(pas);
+});
+el("prec").onclick = () => aller(i - 1);
+el("suiv").onclick = () => aller(i + 1);
+function afficher() {
+  image(el("slide"), SLIDES[i]);
+  el("compteur").textContent = (i + 1) + " / " + SLIDES.length;
+  document.title = (i + 1) + ". " + SLIDES[i].titre;
+  precharger();
+}
+el("slide").onclick = () => aller(i + 1);
+const basculer = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+el("plein").onclick = basculer;
+addEventListener("keydown", (e) => { if (e.key.toLowerCase() === "f" && !e.ctrlKey && !e.metaKey && !e.altKey) basculer(); });
+document.addEventListener("fullscreenchange", () => document.body.classList.toggle("plein", !!document.fullscreenElement));
+afficher();
+</script>
+</body>
+</html>

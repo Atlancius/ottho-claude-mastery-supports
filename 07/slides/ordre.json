@@ -1,0 +1,152 @@
+[
+ {
+  "id": "m07-couverture",
+  "titre": "Un article que tu peux prouver",
+  "note": "Annoncer le résultat : deux articles dont chaque nombre a une source. Rien ne part en ligne."
+ },
+ {
+  "id": "m07-cas-fictif",
+  "titre": "Sabote ton propre article",
+  "note": "Rappeler pourquoi le cas est inventé : on abîme un texte pour apprendre ce qu'un contrôle laisse passer."
+ },
+ {
+  "id": "m07-chaine",
+  "titre": "Du sujet à la page, en quatre fichiers",
+  "note": "Montrer que l'écriture n'arrive qu'à la troisième étape."
+ },
+ {
+  "id": "m07-int-sujets",
+  "titre": "Choisir ses sujets",
+  "note": "Vérifier que tout le monde a son dossier site/ ou le dossier de reprise."
+ },
+ {
+  "id": "m07-installer",
+  "titre": "Deux commandes, une seule fois",
+  "note": "Zéro serveur MCP : le plugin ne branche aucun compte. Le hook est le garde-fou."
+ },
+ {
+  "id": "m07-une-question",
+  "titre": "Une question, une page",
+  "note": "La slide ne donne pas la réponse du geste : laisser le groupe chercher le doublon dans les six idées de fabrication."
+ },
+ {
+  "id": "m07-premiere-page",
+  "titre": "La première page te répond",
+  "note": "Faire la recherche en direct. Les résultats changent selon le lieu et le jour : c'est normal, le dire."
+ },
+ {
+  "id": "m07-cocon",
+  "titre": "Une mère, des filles, des petites-filles",
+  "note": "Cocon de notre essai : cinq rubriques, dix-neuf articles. Celui de chacun sera différent."
+ },
+ {
+  "id": "m07-int-faits",
+  "titre": "Rassembler les faits",
+  "note": "Question au groupe : qui a déjà recopié un chiffre donné par une IA sans le vérifier ?"
+ },
+ {
+  "id": "m07-chiffre-invente",
+  "titre": "« Dans quel document l'as-tu lu ? »",
+  "note": "Réponses réelles de notre essai. L'avertissement de Claude était sous le paragraphe : il se perd au copier-coller."
+ },
+ {
+  "id": "m07-base-de-faits",
+  "titre": "Trois statuts, aucun « il paraît »",
+  "note": "Une quantité de recette est un fait aussi : huit framboises, il faut les avoir goûtées."
+ },
+ {
+  "id": "m07-trois-questions",
+  "titre": "Ouvre la source : trois questions",
+  "note": "Faire chercher un mot avec Ctrl+F ou Cmd+F sur une vraie source, en direct."
+ },
+ {
+  "id": "m07-int-ecrire",
+  "titre": "Écrire, contrôler, relire",
+  "note": "Vérifier que la question du plan attend à l'écran chez chacun."
+ },
+ {
+  "id": "m07-six-lignes",
+  "titre": "Six lignes avant le texte",
+  "note": "Insister sur les faits qui manquent. Un manque annoncé vaut mieux qu'un nombre inventé."
+ },
+ {
+  "id": "m07-premier-paragraphe",
+  "titre": "Réponds d'abord, raconte ensuite",
+  "note": "Ne pas dévoiler que cette phrase a un défaut : l'eau gazeuse n'a pas de sirop. L'audit le trouvera plus loin."
+ },
+ {
+  "id": "m07-controle-refuse",
+  "titre": "Deux phrases, deux refus",
+  "note": "Faire deviner les refus avant de montrer la réponse."
+ },
+ {
+  "id": "m07-controle-et-toi",
+  "titre": "Le script compte, toi tu comprends",
+  "note": "Phrase testée : le contrôle n'a rien dit. Demander d'autres exemples au groupe."
+ },
+ {
+  "id": "m07-texte-et-page",
+  "titre": "Corrige le texte, jamais la page",
+  "note": "Une correction faite dans la page disparaît sans prévenir."
+ },
+ {
+  "id": "m07-int-trouve",
+  "titre": "Être trouvé, être cité",
+  "note": "Annoncer que la page restera invisible, et que c'est voulu."
+ },
+ {
+  "id": "m07-resultat-google",
+  "titre": "Trois lignes décident du clic",
+  "note": "Résultat de recherche dessiné, avec trois repères : slug, titre, description. Source : pages Google sur les liens de titre et les extraits, lues le 27 décembre 2026."
+ },
+ {
+  "id": "m07-noindex",
+  "titre": "Deux endroits, et Google n'affiche rien",
+  "note": "Faire écrire tout de suite la ligne dans reemploi.md."
+ },
+ {
+  "id": "m07-trois-niveaux",
+  "titre": "Bloquant, à corriger, conseil",
+  "note": "Dans notre essai : zéro défaut pour le script, cinq points à la relecture de Claude."
+ },
+ {
+  "id": "m07-ia-trois-etapes",
+  "titre": "Elle cherche, elle ouvre, elle reprend",
+  "note": "Dans notre essai, une question en français a lancé aussi une recherche en anglais."
+ },
+ {
+  "id": "m07-aide-ou-pas",
+  "titre": "Ce qui aide, ce que Google ignore",
+  "note": "Source : guide de Google sur l'IA générative dans la recherche, lu le 27 décembre 2026. Il parle de Google, pas des autres IA. Les faux avis, eux, sont interdits en France."
+ },
+ {
+  "id": "m07-int-vrai-blog",
+  "titre": "Facultatif : ton vrai blog",
+  "note": "Ce chapitre se saute en direct si le temps manque. L'exercice de fin n'en dépend pas."
+ },
+ {
+  "id": "m07-un-brouillon",
+  "titre": "Ton rythme, c'est ta relecture",
+  "note": "Faire calculer à chacun son nombre de semaines, avec ses minutes réelles."
+ },
+ {
+  "id": "m07-fichiers-ou-ghost",
+  "titre": "Des fichiers, ou Ghost",
+  "note": "Ne pas afficher les prix à l'écran : ils changent. Renvoyer à la leçon."
+ },
+ {
+  "id": "m07-appel-ghost",
+  "titre": "L'appel que Ghost aurait reçu",
+  "note": "Demander quel champ empêche la mise en ligne. Réponse : status."
+ },
+ {
+  "id": "m07-int-exercice",
+  "titre": "À toi de jouer",
+  "note": "Quarante minutes environ. Rappeler la session neuve."
+ },
+ {
+  "id": "m07-exercice",
+  "titre": "Quatre défauts, trois refus",
+  "note": "Faire écrire le pronostic avant de lancer le contrôle."
+ }
+]
