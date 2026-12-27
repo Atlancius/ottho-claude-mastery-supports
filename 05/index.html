@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Claude + Design</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0B0A12; color: #F4F1FB; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+a { color: #C4B5FD; }
+button { font: inherit; color: inherit; background: #1D1A2B; border: 1px solid #4A4366; border-radius: 999px; padding: .5rem 1.1rem; cursor: pointer; }
+button:hover { background: #2A2540; }
+button:focus-visible, a:focus-visible { outline: 3px solid #FB923C; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+main { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.scene { display: grid; place-items: center; min-height: 0; padding: 1rem 1rem 0; }
+.scene img { width: 100%; height: 100%; cursor: pointer; }
+.barre { display: flex; gap: .75rem; align-items: center; justify-content: center; padding: .7rem 1rem; }
+.compteur { min-width: 5.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.plein .barre { display: none; } .plein .scene { padding: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="sr">Claude + Design</h1>
+  <div class="scene"><img id="slide" alt=""></div>
+  <nav class="barre" aria-label="Navigation des slides">
+    <button id="prec" aria-label="Slide précédente">&larr;</button>
+    <span class="compteur" id="compteur" aria-live="polite"></span>
+    <button id="suiv" aria-label="Slide suivante">&rarr;</button>
+    <button id="plein">Plein écran (F)</button>
+    <a href="presenter.html" target="ottho-presentateur">Vue présentateur</a>
+  </nav>
+</main>
+<script>
+const SLIDES = [{"src": "slides/m05-couverture.webp", "titre": "Un visage pour Natura Fizz", "note": "Annoncer le résultat : un fichier DESIGN.md, puis une page parfum avant et après. Rien d'autre à retenir pour l'instant."}, {"src": "slides/m05-cas-fictif.webp", "titre": "Une marque que tu peux défigurer", "note": "Dire pourquoi : sur sa propre marque, on n'ose pas faire une page laide exprès. Ici, c'est l'exercice."}, {"src": "slides/m05-chemin.webp", "titre": "On décide d'abord, on code ensuite", "note": "Le code n'arrive qu'à la cinquième étape. Demander qui commence d'habitude par là."}, {"src": "slides/m05-int-sans-toi.webp", "titre": "Voir ce que Claude fait sans toi", "note": "Vérifier que tout le monde a son dossier natura-fizz, ou le dossier de reprise. Annoncer la partie : installer, laisser faire, puis regarder."}, {"src": "slides/m05-installer.webp", "titre": "Deux commandes, une seule fois", "note": "Git doit être installé avant : `git --version` affiche un numéro. Si une fiche s'ouvre, choisir Install for you (user scope). Échap la referme sans rien installer. Zéro serveur MCP veut dire : aucun service extérieur branché. Un plugin peut quand même contenir des programmes."}, {"src": "slides/m05-sans-consigne.webp", "titre": "Sans direction, tu obtiens la moyenne", "note": "Ne pas montrer notre page témoin avant celle des participants. Demander à chacun à quelle marque irait la sienne."}, {"src": "slides/m05-six-questions.webp", "titre": "Six questions pour regarder une page", "note": "Faire répondre par oui ou non, avec un endroit précis. « Bof » n'est pas une réponse."}, {"src": "slides/m05-int-charte.webp", "titre": "Écrire la charte", "note": "Reprendre deux ou trois défauts notés sur la grille. Annoncer la partie : décider, calculer, puis faire respecter."}, {"src": "slides/m05-charte-dit-non.webp", "titre": "Une charte sert à dire non", "note": "Le brief donne les couleurs, il ne dit pas où elles vont. C'est ce trou que la charte remplit."}, {"src": "slides/m05-trois-questions.webp", "titre": "Tu tranches trois choses", "note": "La première option est recommandée, avec sa raison. Accepter un autre choix si la personne sait le défendre."}, {"src": "slides/m05-contraste.webp", "titre": "Le contraste se calcule", "note": "Faire parier la salle avant le calcul. Les réponses se donnent à l'oral : 1,43 pour le papier, 10,03 pour l'encre."}, {"src": "slides/m05-une-ligne.webp", "titre": "Une ligne, pas une copie", "note": "Être honnête : dans nos essais, Claude a trouvé la charte sans cette ligne. Elle remplace un hasard par une règle."}, {"src": "slides/m05-int-dessiner.webp", "titre": "Dessiner avant de coder", "note": "Rappeler qu'un bloc déplacé maintenant coûte une phrase. Une fois la page codée, le même changement touche aux couleurs, aux espaces et au téléphone."}, {"src": "slides/m05-wireframe.webp", "titre": "En gris d'abord", "note": "Un bloc sans question disparaît. Faire déplacer un bloc avant de dessiner, pas après."}, {"src": "slides/m05-deux-pistes.webp", "titre": "Deux pistes, une raison", "note": "Ces deux pistes habillent la Framboise, pour ne pas souffler la réponse aux participants. Refuser « elle est plus jolie » comme raison."}, {"src": "slides/m05-mode-design.webp", "titre": "Le mode Design de Claude", "note": "Facultatif. L'ancien service séparé a fermé le 14 décembre 2026. Vérifier le nom des menus la veille du live."}, {"src": "slides/m05-outils.webp", "titre": "Un outil de plus, ou pas", "note": "Ne pas donner de prix de mémoire : ils sont datés dans la leçon, et ils bougent."}, {"src": "slides/m05-int-page.webp", "titre": "Du dessin à la page", "note": "Vérifier que chacun a choisi une piste et sait dire pourquoi. Annoncer la partie : coder, mesurer, regarder, corriger."}, {"src": "slides/m05-variables.webp", "titre": "Une valeur change, tout suit", "note": "Faire changer une seule valeur, recharger, puis la remettre. C'est ce qui rend la page suivante rapide."}, {"src": "slides/m05-avant-apres.webp", "titre": "Trois mesures, deux pages", "note": "Laisser les cases vides jusqu'aux chiffres des participants. Les nôtres, à l'oral : 20, 2 et 4 avant, zéro partout après."}, {"src": "slides/m05-petit-ecran.webp", "titre": "Quatre points sur un petit écran", "note": "Les captures sont dans design/captures/, celles dont le nom contient 390."}, {"src": "slides/m05-trois-corrections.webp", "titre": "Trois corrections, pas dix", "note": "Faire donner la première impression avant de lire l'avis de Claude. Après, il est trop tard."}, {"src": "slides/m05-qui-fait-foi.webp", "titre": "Un seul chef à la fois", "note": "Question à poser : la page contredit la charte, laquelle change ? La page, sauf si on décide de changer la charte."}, {"src": "slides/m05-int-a-toi.webp", "titre": "À toi de jouer", "note": "Tous les exemples portaient sur la Mangue-Passion. L'exercice change de parfum : c'est au tour du Citron, de zéro à la page réparée."}, {"src": "slides/m05-chemin-court.webp", "titre": "La deuxième page coûte une phrase", "note": "Les décisions sont dans les fichiers. Ce qui reste à faire à chaque fois : mesurer et regarder."}, {"src": "slides/m05-exercice.webp", "titre": "Un parfum, une page", "note": "Faire parier avant l'étape 5 : quel contrôle verra l'accroche, lequel verra le bouton ? Donner nos résultats après."}];
+const canal = "BroadcastChannel" in window ? new BroadcastChannel("ottho-mastery-05") : null;
+const el = (id) => document.getElementById(id);
+const depuisAdresse = () => { const n = parseInt(location.hash.slice(1), 10); return n >= 1 && n <= SLIDES.length ? n - 1 : 0; };
+let i = depuisAdresse();
+function aller(n, diffuser = true) {
+  i = Math.max(0, Math.min(SLIDES.length - 1, n));
+  history.replaceState(null, "", "#" + (i + 1));
+  afficher();
+  if (diffuser) canal?.postMessage({ i });
+}
+function image(cible, s) { cible.src = s.src; cible.alt = s.titre; }
+function precharger() { for (const n of [i + 1, i + 2, i - 1]) if (SLIDES[n]) new Image().src = SLIDES[n].src; }
+if (canal) {
+  canal.onmessage = ({ data }) => {
+    if (data.demande) canal.postMessage({ i });
+    else if (Number.isInteger(data.i)) aller(data.i, false);
+  };
+  if (!location.hash) canal.postMessage({ demande: true }); // une fenêtre ouverte en cours de route rejoint l'autre
+}
+addEventListener("hashchange", () => aller(depuisAdresse()));
+addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === " " && e.target.closest("button, a")) return; // Espace active le bouton choisi au clavier
+  const pas = { ArrowRight: i + 1, ArrowDown: i + 1, PageDown: i + 1, " ": e.shiftKey ? i - 1 : i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, PageUp: i - 1, Home: 0, End: SLIDES.length - 1 }[e.key];
+  if (pas === undefined) return;
+  e.preventDefault();
+  aller(pas);
+});
+el("prec").onclick = () => aller(i - 1);
+el("suiv").onclick = () => aller(i + 1);
+function afficher() {
+  image(el("slide"), SLIDES[i]);
+  el("compteur").textContent = (i + 1) + " / " + SLIDES.length;
+  document.title = (i + 1) + ". " + SLIDES[i].titre;
+  precharger();
+}
+el("slide").onclick = () => aller(i + 1);
+const basculer = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+el("plein").onclick = basculer;
+addEventListener("keydown", (e) => { if (e.key.toLowerCase() === "f" && !e.ctrlKey && !e.metaKey && !e.altKey) basculer(); });
+document.addEventListener("fullscreenchange", () => document.body.classList.toggle("plein", !!document.fullscreenElement));
+afficher();
+</script>
+</body>
+</html>

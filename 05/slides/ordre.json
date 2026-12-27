@@ -1,0 +1,132 @@
+[
+ {
+  "id": "m05-couverture",
+  "titre": "Un visage pour Natura Fizz",
+  "note": "Annoncer le résultat : un fichier DESIGN.md, puis une page parfum avant et après. Rien d'autre à retenir pour l'instant."
+ },
+ {
+  "id": "m05-cas-fictif",
+  "titre": "Une marque que tu peux défigurer",
+  "note": "Dire pourquoi : sur sa propre marque, on n'ose pas faire une page laide exprès. Ici, c'est l'exercice."
+ },
+ {
+  "id": "m05-chemin",
+  "titre": "On décide d'abord, on code ensuite",
+  "note": "Le code n'arrive qu'à la cinquième étape. Demander qui commence d'habitude par là."
+ },
+ {
+  "id": "m05-int-sans-toi",
+  "titre": "Voir ce que Claude fait sans toi",
+  "note": "Vérifier que tout le monde a son dossier natura-fizz, ou le dossier de reprise. Annoncer la partie : installer, laisser faire, puis regarder."
+ },
+ {
+  "id": "m05-installer",
+  "titre": "Deux commandes, une seule fois",
+  "note": "Git doit être installé avant : `git --version` affiche un numéro. Si une fiche s'ouvre, choisir Install for you (user scope). Échap la referme sans rien installer. Zéro serveur MCP veut dire : aucun service extérieur branché. Un plugin peut quand même contenir des programmes."
+ },
+ {
+  "id": "m05-sans-consigne",
+  "titre": "Sans direction, tu obtiens la moyenne",
+  "note": "Ne pas montrer notre page témoin avant celle des participants. Demander à chacun à quelle marque irait la sienne."
+ },
+ {
+  "id": "m05-six-questions",
+  "titre": "Six questions pour regarder une page",
+  "note": "Faire répondre par oui ou non, avec un endroit précis. « Bof » n'est pas une réponse."
+ },
+ {
+  "id": "m05-int-charte",
+  "titre": "Écrire la charte",
+  "note": "Reprendre deux ou trois défauts notés sur la grille. Annoncer la partie : décider, calculer, puis faire respecter."
+ },
+ {
+  "id": "m05-charte-dit-non",
+  "titre": "Une charte sert à dire non",
+  "note": "Le brief donne les couleurs, il ne dit pas où elles vont. C'est ce trou que la charte remplit."
+ },
+ {
+  "id": "m05-trois-questions",
+  "titre": "Tu tranches trois choses",
+  "note": "La première option est recommandée, avec sa raison. Accepter un autre choix si la personne sait le défendre."
+ },
+ {
+  "id": "m05-contraste",
+  "titre": "Le contraste se calcule",
+  "note": "Faire parier la salle avant le calcul. Les réponses se donnent à l'oral : 1,43 pour le papier, 10,03 pour l'encre."
+ },
+ {
+  "id": "m05-une-ligne",
+  "titre": "Une ligne, pas une copie",
+  "note": "Être honnête : dans nos essais, Claude a trouvé la charte sans cette ligne. Elle remplace un hasard par une règle."
+ },
+ {
+  "id": "m05-int-dessiner",
+  "titre": "Dessiner avant de coder",
+  "note": "Rappeler qu'un bloc déplacé maintenant coûte une phrase. Une fois la page codée, le même changement touche aux couleurs, aux espaces et au téléphone."
+ },
+ {
+  "id": "m05-wireframe",
+  "titre": "En gris d'abord",
+  "note": "Un bloc sans question disparaît. Faire déplacer un bloc avant de dessiner, pas après."
+ },
+ {
+  "id": "m05-deux-pistes",
+  "titre": "Deux pistes, une raison",
+  "note": "Ces deux pistes habillent la Framboise, pour ne pas souffler la réponse aux participants. Refuser « elle est plus jolie » comme raison."
+ },
+ {
+  "id": "m05-mode-design",
+  "titre": "Le mode Design de Claude",
+  "note": "Facultatif. L'ancien service séparé a fermé le 14 décembre 2026. Vérifier le nom des menus la veille du live."
+ },
+ {
+  "id": "m05-outils",
+  "titre": "Un outil de plus, ou pas",
+  "note": "Ne pas donner de prix de mémoire : ils sont datés dans la leçon, et ils bougent."
+ },
+ {
+  "id": "m05-int-page",
+  "titre": "Du dessin à la page",
+  "note": "Vérifier que chacun a choisi une piste et sait dire pourquoi. Annoncer la partie : coder, mesurer, regarder, corriger."
+ },
+ {
+  "id": "m05-variables",
+  "titre": "Une valeur change, tout suit",
+  "note": "Faire changer une seule valeur, recharger, puis la remettre. C'est ce qui rend la page suivante rapide."
+ },
+ {
+  "id": "m05-avant-apres",
+  "titre": "Trois mesures, deux pages",
+  "note": "Laisser les cases vides jusqu'aux chiffres des participants. Les nôtres, à l'oral : 20, 2 et 4 avant, zéro partout après."
+ },
+ {
+  "id": "m05-petit-ecran",
+  "titre": "Quatre points sur un petit écran",
+  "note": "Les captures sont dans design/captures/, celles dont le nom contient 390."
+ },
+ {
+  "id": "m05-trois-corrections",
+  "titre": "Trois corrections, pas dix",
+  "note": "Faire donner la première impression avant de lire l'avis de Claude. Après, il est trop tard."
+ },
+ {
+  "id": "m05-qui-fait-foi",
+  "titre": "Un seul chef à la fois",
+  "note": "Question à poser : la page contredit la charte, laquelle change ? La page, sauf si on décide de changer la charte."
+ },
+ {
+  "id": "m05-int-a-toi",
+  "titre": "À toi de jouer",
+  "note": "Tous les exemples portaient sur la Mangue-Passion. L'exercice change de parfum : c'est au tour du Citron, de zéro à la page réparée."
+ },
+ {
+  "id": "m05-chemin-court",
+  "titre": "La deuxième page coûte une phrase",
+  "note": "Les décisions sont dans les fichiers. Ce qui reste à faire à chaque fois : mesurer et regarder."
+ },
+ {
+  "id": "m05-exercice",
+  "titre": "Un parfum, une page",
+  "note": "Faire parier avant l'étape 5 : quel contrôle verra l'accroche, lequel verra le bouton ? Donner nos résultats après."
+ }
+]
