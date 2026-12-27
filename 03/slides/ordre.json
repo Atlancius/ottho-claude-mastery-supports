@@ -92,7 +92,7 @@
  {
   "id": "m03-mcp-etat",
   "titre": "La porte est ouverte ?",
-  "note": "Prévoir la capture sans aucun autre serveur branché, pour ne montrer aucun compte réel."
+  "note": "Montrer l'écran en direct avec un seul serveur branché, pour n'afficher aucun compte réel."
  },
  {
   "id": "m03-int-hook",

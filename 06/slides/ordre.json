@@ -47,7 +47,7 @@
  {
   "id": "m06-quatre-moments",
   "titre": "Quatre moments, de haut en bas",
-  "note": "Montrer les quatre bandes sur la capture de l'accueil si elle est prête."
+  "note": "Montrer les quatre bandes sur la page d'accueil, ouverte dans le navigateur."
  },
  {
   "id": "m06-bouton-precis",
@@ -152,7 +152,7 @@
  {
   "id": "m06-regle-pare-feu",
   "titre": "Une règle, et le bouton Publish",
-  "note": "Capture à faire sur un compte de démonstration, nom du compte masqué. L'offre gratuite donne une règle de ce type par projet."
+  "note": "Montrer la règle en direct sur un compte de démonstration, nom du compte masqué. L'offre gratuite donne une règle de ce type par projet."
  },
  {
   "id": "m06-revenir-en-arriere",
