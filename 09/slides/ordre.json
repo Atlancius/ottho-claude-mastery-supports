@@ -1,0 +1,167 @@
+[
+ {
+  "id": "m09-couverture",
+  "titre": "Une machine marketing, pas un post de plus",
+  "note": "Annoncer le fichier de fin de module : trois posts, notés, corrigés, avec l'appel qui serait parti."
+ },
+ {
+  "id": "m09-cas-fictif",
+  "titre": "Rien ne part à ton nom",
+  "note": "Dire pourquoi : sur un vrai compte, on n'ose pas écrire un mauvais post exprès. Ici, c'est l'exercice."
+ },
+ {
+  "id": "m09-chaine",
+  "titre": "Un article nourrit toute la semaine",
+  "note": "Le point de départ est l'article du module « Claude + Blog ». Personne ne repart d'une page blanche."
+ },
+ {
+  "id": "m09-installer",
+  "titre": "Deux commandes, une seule fois",
+  "note": "Si la fiche du plugin s'ouvre : choisir Install for you (user scope). Échap la referme sans rien installer. La commande de contrôle se tape dans le terminal, hors de Claude."
+ },
+ {
+  "id": "m09-rien-ne-part",
+  "titre": "Le brouillon s'arrête à la porte",
+  "note": "Deux protections : les consignes de l'assistant, et un programme lancé avant les actions à surveiller. Citer aussi ce qu'il ne voit pas."
+ },
+ {
+  "id": "m09-int-positionnement",
+  "titre": "Pourquoi toi, et qui te relit",
+  "note": "Demander à deux participants la première phrase qu'ils diraient de Natura Fizz. Les noter au tableau : on y revient après les deux sodas."
+ },
+ {
+  "id": "m09-deux-sodas",
+  "titre": "Deux sodas, une seule raison de choisir",
+  "note": "Le second a choisi à qui il parle. Faire remplacer le nom de la marque par celui du voisin : la première phrase marche encore."
+ },
+ {
+  "id": "m09-quatre-briques",
+  "titre": "Quatre briques dans une phrase",
+  "note": "La dernière brique décide souvent : on achète aussi pour ne plus avoir un ennui."
+ },
+ {
+  "id": "m09-panel-trois",
+  "titre": "Trois clients relisent à ta place",
+  "note": "Clients inventés pendant nos essais. Un client type vaut par ce qu'il refuse, pas par son âge."
+ },
+ {
+  "id": "m09-six-temps",
+  "titre": "Six temps, trois avis, une décision",
+  "note": "La note est un avis simulé. Elle ne promet aucun clic, et un demi-point d'écart entre deux sessions est normal."
+ },
+ {
+  "id": "m09-int-voix",
+  "titre": "Une voix et un calendrier",
+  "note": "Rappeler l'ordre : la voix sert avant d'écrire, le panel relit après. Demander à la salle trois adjectifs pour Natura Fizz, puis passer à la slide suivante."
+ },
+ {
+  "id": "m09-voix-exemples",
+  "titre": "Une phrase montrée vaut dix adjectifs",
+  "note": "La raison entre parenthèses permet à Claude d'éviter toutes les phrases du même genre."
+ },
+ {
+  "id": "m09-70-20-10",
+  "titre": "Donne sept fois avant de demander",
+  "note": "Un repère, à ajuster. Demander à la salle de classer ses trois derniers posts."
+ },
+ {
+  "id": "m09-quatre-pieges",
+  "titre": "Quatre pièges à chercher dans ton calendrier",
+  "note": "Faire chercher un piège dans le calendrier que Claude vient de proposer."
+ },
+ {
+  "id": "m09-int-buffer-treg",
+  "titre": "Buffer, Treg ou les deux",
+  "note": "Rappeler qu'aucun compte n'est à ouvrir, et qu'on peut aussi se passer des deux outils. Demander qui en utilise déjà un, sans en recommander aucun."
+ },
+ {
+  "id": "m09-deux-metiers",
+  "titre": "Un agenda, un comptoir d'outils",
+  "note": "Ce ne sont pas deux versions du même outil, et aucun des deux n'est obligatoire. Le lien Treg de la formation est un lien partenaire : le dire."
+ },
+ {
+  "id": "m09-tableau-reseaux",
+  "titre": "Réseau par réseau, au 27 décembre 2026",
+  "note": "À recontrôler avant chaque session : les deux services changent vite."
+ },
+ {
+  "id": "m09-trois-voies",
+  "titre": "Quatre voies, aucune définitive",
+  "note": "Dire avant le choix que le lien Treg est un lien partenaire, et que « Buffer seul » et « Aucun des deux » marchent sans lui. Dans l'exercice, garder « Les deux » pour voir les deux sortes d'appel."
+ },
+ {
+  "id": "m09-un-seul-outil",
+  "titre": "Le même outil lit et publie",
+  "note": "Un « toujours autoriser » donné pour lire des chiffres vaudrait aussi pour publier."
+ },
+ {
+  "id": "m09-plus-tard",
+  "titre": "Un vrai compte ? Plus tard, ailleurs",
+  "note": "Fiche à retrouver plus tard. Personne ne branche de compte pendant la séance."
+ },
+ {
+  "id": "m09-int-posts",
+  "titre": "Un article, plusieurs posts",
+  "note": "Demander à chacun d'ouvrir son article dans `blog/articles/` et de le garder à l'écran : toute la partie s'appuie dessus."
+ },
+ {
+  "id": "m09-quatre-formules",
+  "titre": "Quatre façons de commencer",
+  "note": "Un chiffre dans l'accroche doit se retrouver dans l'article."
+ },
+ {
+  "id": "m09-cinq-angles",
+  "titre": "Cinq portes d'entrée, une seule maison",
+  "note": "Partager trois fois le même lien, c'est publier trois fois le même post."
+ },
+ {
+  "id": "m09-int-email",
+  "titre": "L'email, la routine, les chiffres",
+  "note": "Annoncer ce qui revient chaque semaine : une lettre, une routine, un bilan. Demander combien de lettres chacun a ouvertes ce matin, et pourquoi celles-là."
+ },
+ {
+  "id": "m09-email-etages",
+  "titre": "Un email, cinq étages, un bouton",
+  "note": "Demander à la salle combien de boutons contient la dernière lettre qu'ils ont reçue."
+ },
+ {
+  "id": "m09-deux-objets",
+  "titre": "Deux objets, une seule raison d'ouvrir",
+  "note": "Le premier annonce un numéro. Le second annonce ce que le lecteur va gagner."
+ },
+ {
+  "id": "m09-routine-boucle",
+  "titre": "La routine prépare, toi tu approuves",
+  "note": "Sans la ligne ajoutée au journal, le même article ressort la semaine suivante."
+ },
+ {
+  "id": "m09-deux-posts",
+  "titre": "4 800 vues, 3 clics",
+  "note": "Laisser voter avant de donner la réponse. L'action attendue par Natura Fizz est la demande de revendeur."
+ },
+ {
+  "id": "m09-case-vide",
+  "titre": "Une case vide n'est pas un zéro",
+  "note": "Montrer le fichier CSV du pack, ouvert dans Excel ou Numbers."
+ },
+ {
+  "id": "m09-int-exercice",
+  "titre": "À toi de jouer",
+  "note": "Vérifier que chacun a son panel et sa voix avant de lancer l'exercice : les deux noms apparaissent quand on tape `/natura` dans Claude."
+ },
+ {
+  "id": "m09-post-sabote",
+  "titre": "Deux pièges, une session neuve",
+  "note": "À montrer après que les participants ont obtenu leur propre résultat, pas avant. Le premier piège, un Claude sans panel l'attrape aussi. Le second montre ce que le panel ajoute : quel client on perd."
+ },
+ {
+  "id": "m09-appel-buffer",
+  "titre": "L'appel que Buffer aurait reçu",
+  "note": "Laisser chacun écrire sa réponse avant de la demander à Claude. Réponse : le post part tout seul, sans accord. La question se pose dans une session neuve : dans la même, Claude peut répondre de mémoire sans relire le fichier. Remettre true ensuite."
+ },
+ {
+  "id": "m09-exercice",
+  "titre": "Une semaine de posts, zéro publication",
+  "note": "Laisser les participants comparer leurs notes avant de montrer les nôtres."
+ }
+]

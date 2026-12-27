@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Claude + Marketing : vue présentateur</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0B0A12; color: #F4F1FB; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+a { color: #C4B5FD; }
+button { font: inherit; color: inherit; background: #1D1A2B; border: 1px solid #4A4366; border-radius: 999px; padding: .5rem 1.1rem; cursor: pointer; }
+button:hover { background: #2A2540; }
+button:focus-visible, a:focus-visible { outline: 3px solid #FB923C; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+main { height: 100%; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 1rem 1.25rem; padding: 1rem 1.25rem; }
+header, footer { grid-column: 1 / -1; display: flex; gap: 1rem; align-items: center; }
+header h1 { font-size: 1.1rem; margin: 0; flex: 1; }
+.chrono { font-variant-numeric: tabular-nums; font-size: 1.7rem; font-weight: 600; color: #FDBA74; }
+#compteur { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.courante { min-height: 0; display: grid; align-items: start; }
+.cote { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1rem; min-height: 0; }
+.cote h2 { margin: 0 0 .5rem; font-size: .95rem; font-weight: 600; color: #BDB2DA; }
+.suivante { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1rem; } .suivante h2 { grid-column: 1 / -1; }
+.suivante p { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+.note { overflow: auto; background: #15121F; border: 1px solid #3A3452; border-radius: 12px; padding: 1.1rem 1.25rem; }
+#note { font-size: 1.45rem; line-height: 1.5; white-space: pre-wrap; }
+footer { justify-content: center; }
+@media (max-width: 820px) { main { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } header { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Claude + Marketing : vue présentateur</h1>
+    <span id="compteur" aria-live="polite"></span>
+    <span class="chrono" id="chrono" role="timer" aria-label="Temps écoulé">00:00</span>
+  </header>
+  <div class="courante"><img id="courante" alt=""></div>
+  <div class="cote">
+    <section class="suivante"><h2>Ensuite</h2><img id="suivante" alt=""><p id="titre-suivant"></p></section>
+    <section class="note" tabindex="0" aria-label="Note"><h2>Note</h2><div id="note"></div></section>
+  </div>
+  <footer>
+    <button id="prec" aria-label="Slide précédente">&larr;</button>
+    <button id="suiv" aria-label="Slide suivante">&rarr;</button>
+    <button id="raz">Remettre le chrono à zéro</button>
+    <a href="index.html" target="ottho-diapo">Ouvrir le diaporama</a>
+  </footer>
+</main>
+<script>
+const SLIDES = [{"src": "slides/m09-couverture.webp", "titre": "Une machine marketing, pas un post de plus", "note": "Annoncer le fichier de fin de module : trois posts, notés, corrigés, avec l'appel qui serait parti."}, {"src": "slides/m09-cas-fictif.webp", "titre": "Rien ne part à ton nom", "note": "Dire pourquoi : sur un vrai compte, on n'ose pas écrire un mauvais post exprès. Ici, c'est l'exercice."}, {"src": "slides/m09-chaine.webp", "titre": "Un article nourrit toute la semaine", "note": "Le point de départ est l'article du module « Claude + Blog ». Personne ne repart d'une page blanche."}, {"src": "slides/m09-installer.webp", "titre": "Deux commandes, une seule fois", "note": "Si la fiche du plugin s'ouvre : choisir Install for you (user scope). Échap la referme sans rien installer. La commande de contrôle se tape dans le terminal, hors de Claude."}, {"src": "slides/m09-rien-ne-part.webp", "titre": "Le brouillon s'arrête à la porte", "note": "Deux protections : les consignes de l'assistant, et un programme lancé avant les actions à surveiller. Citer aussi ce qu'il ne voit pas."}, {"src": "slides/m09-int-positionnement.webp", "titre": "Pourquoi toi, et qui te relit", "note": "Demander à deux participants la première phrase qu'ils diraient de Natura Fizz. Les noter au tableau : on y revient après les deux sodas."}, {"src": "slides/m09-deux-sodas.webp", "titre": "Deux sodas, une seule raison de choisir", "note": "Le second a choisi à qui il parle. Faire remplacer le nom de la marque par celui du voisin : la première phrase marche encore."}, {"src": "slides/m09-quatre-briques.webp", "titre": "Quatre briques dans une phrase", "note": "La dernière brique décide souvent : on achète aussi pour ne plus avoir un ennui."}, {"src": "slides/m09-panel-trois.webp", "titre": "Trois clients relisent à ta place", "note": "Clients inventés pendant nos essais. Un client type vaut par ce qu'il refuse, pas par son âge."}, {"src": "slides/m09-six-temps.webp", "titre": "Six temps, trois avis, une décision", "note": "La note est un avis simulé. Elle ne promet aucun clic, et un demi-point d'écart entre deux sessions est normal."}, {"src": "slides/m09-int-voix.webp", "titre": "Une voix et un calendrier", "note": "Rappeler l'ordre : la voix sert avant d'écrire, le panel relit après. Demander à la salle trois adjectifs pour Natura Fizz, puis passer à la slide suivante."}, {"src": "slides/m09-voix-exemples.webp", "titre": "Une phrase montrée vaut dix adjectifs", "note": "La raison entre parenthèses permet à Claude d'éviter toutes les phrases du même genre."}, {"src": "slides/m09-70-20-10.webp", "titre": "Donne sept fois avant de demander", "note": "Un repère, à ajuster. Demander à la salle de classer ses trois derniers posts."}, {"src": "slides/m09-quatre-pieges.webp", "titre": "Quatre pièges à chercher dans ton calendrier", "note": "Faire chercher un piège dans le calendrier que Claude vient de proposer."}, {"src": "slides/m09-int-buffer-treg.webp", "titre": "Buffer, Treg ou les deux", "note": "Rappeler qu'aucun compte n'est à ouvrir, et qu'on peut aussi se passer des deux outils. Demander qui en utilise déjà un, sans en recommander aucun."}, {"src": "slides/m09-deux-metiers.webp", "titre": "Un agenda, un comptoir d'outils", "note": "Ce ne sont pas deux versions du même outil, et aucun des deux n'est obligatoire. Le lien Treg de la formation est un lien partenaire : le dire."}, {"src": "slides/m09-tableau-reseaux.webp", "titre": "Réseau par réseau, au 27 décembre 2026", "note": "À recontrôler avant chaque session : les deux services changent vite."}, {"src": "slides/m09-trois-voies.webp", "titre": "Quatre voies, aucune définitive", "note": "Dire avant le choix que le lien Treg est un lien partenaire, et que « Buffer seul » et « Aucun des deux » marchent sans lui. Dans l'exercice, garder « Les deux » pour voir les deux sortes d'appel."}, {"src": "slides/m09-un-seul-outil.webp", "titre": "Le même outil lit et publie", "note": "Un « toujours autoriser » donné pour lire des chiffres vaudrait aussi pour publier."}, {"src": "slides/m09-plus-tard.webp", "titre": "Un vrai compte ? Plus tard, ailleurs", "note": "Fiche à retrouver plus tard. Personne ne branche de compte pendant la séance."}, {"src": "slides/m09-int-posts.webp", "titre": "Un article, plusieurs posts", "note": "Demander à chacun d'ouvrir son article dans `blog/articles/` et de le garder à l'écran : toute la partie s'appuie dessus."}, {"src": "slides/m09-quatre-formules.webp", "titre": "Quatre façons de commencer", "note": "Un chiffre dans l'accroche doit se retrouver dans l'article."}, {"src": "slides/m09-cinq-angles.webp", "titre": "Cinq portes d'entrée, une seule maison", "note": "Partager trois fois le même lien, c'est publier trois fois le même post."}, {"src": "slides/m09-int-email.webp", "titre": "L'email, la routine, les chiffres", "note": "Annoncer ce qui revient chaque semaine : une lettre, une routine, un bilan. Demander combien de lettres chacun a ouvertes ce matin, et pourquoi celles-là."}, {"src": "slides/m09-email-etages.webp", "titre": "Un email, cinq étages, un bouton", "note": "Demander à la salle combien de boutons contient la dernière lettre qu'ils ont reçue."}, {"src": "slides/m09-deux-objets.webp", "titre": "Deux objets, une seule raison d'ouvrir", "note": "Le premier annonce un numéro. Le second annonce ce que le lecteur va gagner."}, {"src": "slides/m09-routine-boucle.webp", "titre": "La routine prépare, toi tu approuves", "note": "Sans la ligne ajoutée au journal, le même article ressort la semaine suivante."}, {"src": "slides/m09-deux-posts.webp", "titre": "4 800 vues, 3 clics", "note": "Laisser voter avant de donner la réponse. L'action attendue par Natura Fizz est la demande de revendeur."}, {"src": "slides/m09-case-vide.webp", "titre": "Une case vide n'est pas un zéro", "note": "Montrer le fichier CSV du pack, ouvert dans Excel ou Numbers."}, {"src": "slides/m09-int-exercice.webp", "titre": "À toi de jouer", "note": "Vérifier que chacun a son panel et sa voix avant de lancer l'exercice : les deux noms apparaissent quand on tape `/natura` dans Claude."}, {"src": "slides/m09-post-sabote.webp", "titre": "Deux pièges, une session neuve", "note": "À montrer après que les participants ont obtenu leur propre résultat, pas avant. Le premier piège, un Claude sans panel l'attrape aussi. Le second montre ce que le panel ajoute : quel client on perd."}, {"src": "slides/m09-appel-buffer.webp", "titre": "L'appel que Buffer aurait reçu", "note": "Laisser chacun écrire sa réponse avant de la demander à Claude. Réponse : le post part tout seul, sans accord. La question se pose dans une session neuve : dans la même, Claude peut répondre de mémoire sans relire le fichier. Remettre true ensuite."}, {"src": "slides/m09-exercice.webp", "titre": "Une semaine de posts, zéro publication", "note": "Laisser les participants comparer leurs notes avant de montrer les nôtres."}];
+const canal = "BroadcastChannel" in window ? new BroadcastChannel("ottho-mastery-09") : null;
+const el = (id) => document.getElementById(id);
+const depuisAdresse = () => { const n = parseInt(location.hash.slice(1), 10); return n >= 1 && n <= SLIDES.length ? n - 1 : 0; };
+let i = depuisAdresse();
+function aller(n, diffuser = true) {
+  i = Math.max(0, Math.min(SLIDES.length - 1, n));
+  history.replaceState(null, "", "#" + (i + 1));
+  afficher();
+  if (diffuser) canal?.postMessage({ i });
+}
+function image(cible, s) { cible.src = s.src; cible.alt = s.titre; }
+function precharger() { for (const n of [i + 1, i + 2, i - 1]) if (SLIDES[n]) new Image().src = SLIDES[n].src; }
+if (canal) {
+  canal.onmessage = ({ data }) => {
+    if (data.demande) canal.postMessage({ i });
+    else if (Number.isInteger(data.i)) aller(data.i, false);
+  };
+  if (!location.hash) canal.postMessage({ demande: true }); // une fenêtre ouverte en cours de route rejoint l'autre
+}
+addEventListener("hashchange", () => aller(depuisAdresse()));
+addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === " " && e.target.closest("button, a")) return; // Espace active le bouton choisi au clavier
+  const pas = { ArrowRight: i + 1, ArrowDown: i + 1, PageDown: i + 1, " ": e.shiftKey ? i - 1 : i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, PageUp: i - 1, Home: 0, End: SLIDES.length - 1 }[e.key];
+  if (pas === undefined) return;
+  e.preventDefault();
+  aller(pas);
+});
+el("prec").onclick = () => aller(i - 1);
+el("suiv").onclick = () => aller(i + 1);
+function afficher() {
+  const s = SLIDES[i], n = SLIDES[i + 1];
+  image(el("courante"), s);
+  el("suivante").hidden = !n;
+  if (n) image(el("suivante"), n);
+  el("titre-suivant").textContent = n ? n.titre : "Fin du module.";
+  el("note").textContent = s.note;
+  el("compteur").textContent = (i + 1) + " / " + SLIDES.length;
+  document.title = "Notes " + (i + 1) + ". " + s.titre;
+  precharger();
+}
+let debut = Date.now();
+const heure = () => { const s = Math.floor((Date.now() - debut) / 1000), d = (v) => String(v).padStart(2, "0"); el("chrono").textContent = (s >= 3600 ? Math.floor(s / 3600) + ":" : "") + d(Math.floor(s / 60) % 60) + ":" + d(s % 60); };
+el("raz").onclick = () => { debut = Date.now(); heure(); };
+setInterval(heure, 500);
+afficher();
+</script>
+</body>
+</html>
