@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Claude Code Desktop</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0B0A12; color: #F4F1FB; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+a { color: #C4B5FD; }
+button { font: inherit; color: inherit; background: #1D1A2B; border: 1px solid #4A4366; border-radius: 999px; padding: .5rem 1.1rem; cursor: pointer; }
+button:hover { background: #2A2540; }
+button:focus-visible, a:focus-visible { outline: 3px solid #FB923C; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+main { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.scene { display: grid; place-items: center; min-height: 0; padding: 1rem 1rem 0; }
+.scene img { width: 100%; height: 100%; cursor: pointer; }
+.barre { display: flex; gap: .75rem; align-items: center; justify-content: center; padding: .7rem 1rem; }
+.compteur { min-width: 5.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.plein .barre { display: none; } .plein .scene { padding: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="sr">Claude Code Desktop</h1>
+  <div class="scene"><img id="slide" alt=""></div>
+  <nav class="barre" aria-label="Navigation des slides">
+    <button id="prec" aria-label="Slide précédente">&larr;</button>
+    <span class="compteur" id="compteur" aria-live="polite"></span>
+    <button id="suiv" aria-label="Slide suivante">&rarr;</button>
+    <button id="plein">Plein écran (F)</button>
+    <a href="presenter.html" target="ottho-presentateur">Vue présentateur</a>
+  </nav>
+</main>
+<script>
+const SLIDES = [{"src": "slides/m04-couverture.webp", "titre": "Le même agent, sans terminal", "note": "Annoncer le résultat : une page de douze adresses, puis un lien que toi seul peux ouvrir."}, {"src": "slides/m04-cas-fictif.webp", "titre": "Douze adresses, aucune n'existe", "note": "Rappeler pourquoi le cas est inventé : on ose publier, casser et reprendre sans gêner un vrai commerce."}, {"src": "slides/m04-int-application.webp", "titre": "Prendre l'application en main", "note": "Transition. Vérifier que tout le monde a son dossier natura-fizz, ou le dossier de reprise."}, {"src": "slides/m04-trois-portes.webp", "titre": "Un moteur, une autre porte", "note": "Ce qui change : les gestes. Ce qui ne change pas : la façon de demander."}, {"src": "slides/m04-onglet-code.webp", "titre": "L'onglet Code, et rien d'autre", "note": "Laisser deux minutes à chacun pour ouvrir l'onglet et lire son numéro de version."}, {"src": "slides/m04-quatre-gestes.webp", "titre": "Une session démarre en quatre réglages", "note": "Faire vérifier le dossier à voix haute. C'est la première cause de « il ne trouve pas mes fichiers »."}, {"src": "slides/m04-cinq-zones.webp", "titre": "Tout l'écran tient en cinq zones", "note": "Si le panneau de droite manque : agrandir la fenêtre. Il n'apparaît qu'après le premier message."}, {"src": "slides/m04-modes-souris.webp", "titre": "Le mode se change dans un menu", "note": "Ne pas réexpliquer les modes en détail, le module Claude Setup s'en charge. Insister sur Manual."}, {"src": "slides/m04-int-relire.webp", "titre": "Relire avant d'accepter", "note": "Transition. Demander qui a déjà accepté une modification sans la lire."}, {"src": "slides/m04-vert-rouge.webp", "titre": "Vert ajouté, rouge retiré", "note": "Exemple tiré d'un essai réel : trois lignes rouges, trois vertes, une paire par ville."}, {"src": "slides/m04-accepter-refuser.webp", "titre": "Refuser, puis dire pourquoi", "note": "Faire refuser une proposition correcte par tout le groupe. Le but est de perdre la peur du bouton."}, {"src": "slides/m04-int-montrer.webp", "titre": "Voir la page, puis la montrer", "note": "Transition. Question à chacun : qui peut voir ta page en ce moment ?"}, {"src": "slides/m04-apercu.webp", "titre": "Ta page s'ouvre à côté de la conversation", "note": "Faire arrêter le serveur, puis recharger : la page ne répond plus, le fichier s'ouvre toujours."}, {"src": "slides/m04-artefact.webp", "titre": "Un artefact : ta page, une adresse, toi seul", "note": "Rappeler que la page part chez Anthropic, même privée. Rien de confidentiel dedans."}, {"src": "slides/m04-meme-lien.webp", "titre": "Tu modifies, le lien reste", "note": "Faire noter les quatre derniers caractères du lien avant de modifier."}, {"src": "slides/m04-prive.webp", "titre": "Trois regards pour prouver « privé »", "note": "Prévenir : ne toucher à aucun choix du menu. Copy link ne partage rien."}, {"src": "slides/m04-artefact-localhost.webp", "titre": "Qui doit la voir, et depuis où ?", "note": "Faire répondre le groupe aux quatre situations avant de montrer les réponses."}, {"src": "slides/m04-int-chantiers.webp", "titre": "Mener plusieurs chantiers", "note": "Transition. Annoncer la partie : deux sessions qui avancent sans se gêner, puis le terminal dans la même fenêtre."}, {"src": "slides/m04-sessions.webp", "titre": "Un fichier, une session, un nom", "note": "Sans Git, rien ne sépare les deux sessions. La règle du fichier unique suffit."}, {"src": "slides/m04-terminal.webp", "titre": "Le terminal est là, si tu en as besoin", "note": "Faire demander à Claude ce que contient essais : il voit le dossier créé à la main."}, {"src": "slides/m04-int-brancher.webp", "titre": "Brancher, programmer, continuer ailleurs", "note": "Transition. Annoncer que personne ne branche un vrai compte aujourd'hui."}, {"src": "slides/m04-connecteur.webp", "titre": "Un connecteur lit, et parfois il agit", "note": "Faire remplir les deux colonnes sur papier à partir d'une vraie fiche, sans rien connecter."}, {"src": "slides/m04-prudence.webp", "titre": "Cinq réflexes avant de brancher", "note": "Exemple à raconter : un email qui contient une phrase écrite pour Claude. Un texte lu n'est pas une consigne."}, {"src": "slides/m04-tache-locale.webp", "titre": "Lundi 9 h, si l'ordinateur est réveillé", "note": "Faire casser un chiffre d'adresse avant Run now : le contrôle doit le trouver."}, {"src": "slides/m04-telephone-cloud.webp", "titre": "Ton téléphone pilote, le cloud remplace", "note": "Lire la fenêtre du cloud, puis annuler. Ne rien confirmer."}, {"src": "slides/m04-int-exercice.webp", "titre": "À toi de jouer", "note": "Transition vers l'exercice final. Sortir la feuille avec les quatre nombres."}, {"src": "slides/m04-sequence.webp", "titre": "Du tableau au lien, en huit étapes", "note": "Compter avant Claude : sinon on vérifie Claude avec Claude. Ne pas donner les nombres."}, {"src": "slides/m04-exercice.webp", "titre": "La page Où nous trouver", "note": "Demander la capture du menu Share. Le lien ne s'ouvre pas chez le formateur, et c'est attendu."}];
+const canal = "BroadcastChannel" in window ? new BroadcastChannel("ottho-mastery-04") : null;
+const el = (id) => document.getElementById(id);
+const depuisAdresse = () => { const n = parseInt(location.hash.slice(1), 10); return n >= 1 && n <= SLIDES.length ? n - 1 : 0; };
+let i = depuisAdresse();
+function aller(n, diffuser = true) {
+  i = Math.max(0, Math.min(SLIDES.length - 1, n));
+  history.replaceState(null, "", "#" + (i + 1));
+  afficher();
+  if (diffuser) canal?.postMessage({ i });
+}
+function image(cible, s) { cible.src = s.src; cible.alt = s.titre; }
+function precharger() { for (const n of [i + 1, i + 2, i - 1]) if (SLIDES[n]) new Image().src = SLIDES[n].src; }
+if (canal) {
+  canal.onmessage = ({ data }) => {
+    if (data.demande) canal.postMessage({ i });
+    else if (Number.isInteger(data.i)) aller(data.i, false);
+  };
+  if (!location.hash) canal.postMessage({ demande: true }); // une fenêtre ouverte en cours de route rejoint l'autre
+}
+addEventListener("hashchange", () => aller(depuisAdresse()));
+addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === " " && e.target.closest("button, a")) return; // Espace active le bouton choisi au clavier
+  const pas = { ArrowRight: i + 1, ArrowDown: i + 1, PageDown: i + 1, " ": e.shiftKey ? i - 1 : i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, PageUp: i - 1, Home: 0, End: SLIDES.length - 1 }[e.key];
+  if (pas === undefined) return;
+  e.preventDefault();
+  aller(pas);
+});
+el("prec").onclick = () => aller(i - 1);
+el("suiv").onclick = () => aller(i + 1);
+function afficher() {
+  image(el("slide"), SLIDES[i]);
+  el("compteur").textContent = (i + 1) + " / " + SLIDES.length;
+  document.title = (i + 1) + ". " + SLIDES[i].titre;
+  precharger();
+}
+el("slide").onclick = () => aller(i + 1);
+const basculer = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+el("plein").onclick = basculer;
+addEventListener("keydown", (e) => { if (e.key.toLowerCase() === "f" && !e.ctrlKey && !e.metaKey && !e.altKey) basculer(); });
+document.addEventListener("fullscreenchange", () => document.body.classList.toggle("plein", !!document.fullscreenElement));
+afficher();
+</script>
+</body>
+</html>

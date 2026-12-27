@@ -1,0 +1,142 @@
+[
+ {
+  "id": "m04-couverture",
+  "titre": "Le même agent, sans terminal",
+  "note": "Annoncer le résultat : une page de douze adresses, puis un lien que toi seul peux ouvrir."
+ },
+ {
+  "id": "m04-cas-fictif",
+  "titre": "Douze adresses, aucune n'existe",
+  "note": "Rappeler pourquoi le cas est inventé : on ose publier, casser et reprendre sans gêner un vrai commerce."
+ },
+ {
+  "id": "m04-int-application",
+  "titre": "Prendre l'application en main",
+  "note": "Transition. Vérifier que tout le monde a son dossier natura-fizz, ou le dossier de reprise."
+ },
+ {
+  "id": "m04-trois-portes",
+  "titre": "Un moteur, une autre porte",
+  "note": "Ce qui change : les gestes. Ce qui ne change pas : la façon de demander."
+ },
+ {
+  "id": "m04-onglet-code",
+  "titre": "L'onglet Code, et rien d'autre",
+  "note": "Laisser deux minutes à chacun pour ouvrir l'onglet et lire son numéro de version."
+ },
+ {
+  "id": "m04-quatre-gestes",
+  "titre": "Une session démarre en quatre réglages",
+  "note": "Faire vérifier le dossier à voix haute. C'est la première cause de « il ne trouve pas mes fichiers »."
+ },
+ {
+  "id": "m04-cinq-zones",
+  "titre": "Tout l'écran tient en cinq zones",
+  "note": "Si le panneau de droite manque : agrandir la fenêtre. Il n'apparaît qu'après le premier message."
+ },
+ {
+  "id": "m04-modes-souris",
+  "titre": "Le mode se change dans un menu",
+  "note": "Ne pas réexpliquer les modes en détail, le module Claude Setup s'en charge. Insister sur Manual."
+ },
+ {
+  "id": "m04-int-relire",
+  "titre": "Relire avant d'accepter",
+  "note": "Transition. Demander qui a déjà accepté une modification sans la lire."
+ },
+ {
+  "id": "m04-vert-rouge",
+  "titre": "Vert ajouté, rouge retiré",
+  "note": "Exemple tiré d'un essai réel : trois lignes rouges, trois vertes, une paire par ville."
+ },
+ {
+  "id": "m04-accepter-refuser",
+  "titre": "Refuser, puis dire pourquoi",
+  "note": "Faire refuser une proposition correcte par tout le groupe. Le but est de perdre la peur du bouton."
+ },
+ {
+  "id": "m04-int-montrer",
+  "titre": "Voir la page, puis la montrer",
+  "note": "Transition. Question à chacun : qui peut voir ta page en ce moment ?"
+ },
+ {
+  "id": "m04-apercu",
+  "titre": "Ta page s'ouvre à côté de la conversation",
+  "note": "Faire arrêter le serveur, puis recharger : la page ne répond plus, le fichier s'ouvre toujours."
+ },
+ {
+  "id": "m04-artefact",
+  "titre": "Un artefact : ta page, une adresse, toi seul",
+  "note": "Rappeler que la page part chez Anthropic, même privée. Rien de confidentiel dedans."
+ },
+ {
+  "id": "m04-meme-lien",
+  "titre": "Tu modifies, le lien reste",
+  "note": "Faire noter les quatre derniers caractères du lien avant de modifier."
+ },
+ {
+  "id": "m04-prive",
+  "titre": "Trois regards pour prouver « privé »",
+  "note": "Prévenir : ne toucher à aucun choix du menu. Copy link ne partage rien."
+ },
+ {
+  "id": "m04-artefact-localhost",
+  "titre": "Qui doit la voir, et depuis où ?",
+  "note": "Faire répondre le groupe aux quatre situations avant de montrer les réponses."
+ },
+ {
+  "id": "m04-int-chantiers",
+  "titre": "Mener plusieurs chantiers",
+  "note": "Transition. Annoncer la partie : deux sessions qui avancent sans se gêner, puis le terminal dans la même fenêtre."
+ },
+ {
+  "id": "m04-sessions",
+  "titre": "Un fichier, une session, un nom",
+  "note": "Sans Git, rien ne sépare les deux sessions. La règle du fichier unique suffit."
+ },
+ {
+  "id": "m04-terminal",
+  "titre": "Le terminal est là, si tu en as besoin",
+  "note": "Faire demander à Claude ce que contient essais : il voit le dossier créé à la main."
+ },
+ {
+  "id": "m04-int-brancher",
+  "titre": "Brancher, programmer, continuer ailleurs",
+  "note": "Transition. Annoncer que personne ne branche un vrai compte aujourd'hui."
+ },
+ {
+  "id": "m04-connecteur",
+  "titre": "Un connecteur lit, et parfois il agit",
+  "note": "Faire remplir les deux colonnes sur papier à partir d'une vraie fiche, sans rien connecter."
+ },
+ {
+  "id": "m04-prudence",
+  "titre": "Cinq réflexes avant de brancher",
+  "note": "Exemple à raconter : un email qui contient une phrase écrite pour Claude. Un texte lu n'est pas une consigne."
+ },
+ {
+  "id": "m04-tache-locale",
+  "titre": "Lundi 9 h, si l'ordinateur est réveillé",
+  "note": "Faire casser un chiffre d'adresse avant Run now : le contrôle doit le trouver."
+ },
+ {
+  "id": "m04-telephone-cloud",
+  "titre": "Ton téléphone pilote, le cloud remplace",
+  "note": "Lire la fenêtre du cloud, puis annuler. Ne rien confirmer."
+ },
+ {
+  "id": "m04-int-exercice",
+  "titre": "À toi de jouer",
+  "note": "Transition vers l'exercice final. Sortir la feuille avec les quatre nombres."
+ },
+ {
+  "id": "m04-sequence",
+  "titre": "Du tableau au lien, en huit étapes",
+  "note": "Compter avant Claude : sinon on vérifie Claude avec Claude. Ne pas donner les nombres."
+ },
+ {
+  "id": "m04-exercice",
+  "titre": "La page Où nous trouver",
+  "note": "Demander la capture du menu Share. Le lien ne s'ouvre pas chez le formateur, et c'est attendu."
+ }
+]
