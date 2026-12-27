@@ -1,0 +1,122 @@
+[
+ {
+  "id": "m03-couverture",
+  "titre": "Écris-le une fois, relance-le en un mot",
+  "note": "Annoncer les fichiers de fin de module : .claude/skills/fiche-parfum/SKILL.md et trois fiches dans fiches/. Vérifier que tout le monde a son dossier natura-fizz, sinon donner le dossier de reprise."
+ },
+ {
+  "id": "m03-cas-fictif",
+  "titre": "Dix parfums, dix fiches, une seule demande",
+  "note": "Poser le besoin avant l'outil : personne n'a envie de retaper dix fois la même demande."
+ },
+ {
+  "id": "m03-int-dossiers",
+  "titre": "Se déplacer sans la souris",
+  "note": "Transition. Faire ouvrir le terminal dans natura-fizz."
+ },
+ {
+  "id": "m03-chemin",
+  "titre": "Un chemin est une adresse",
+  "note": "Suivre la flèche du doigt : deux mouvements, deux morceaux du chemin. Le même chemin depuis un autre départ mène ailleurs."
+ },
+ {
+  "id": "m03-int-options",
+  "titre": "La bonne option, au bon moment",
+  "note": "Demander à la salle : qui ouvre une session entière pour une seule question ? Cette partie évite ce détour."
+ },
+ {
+  "id": "m03-deux-facons",
+  "titre": "Une ligne ou une session ?",
+  "note": "Faire la démonstration avec la question sur la gamme Les Créations. Montrer ensuite le refus d'écriture."
+ },
+ {
+  "id": "m03-aide",
+  "titre": "Trouver une option en dix secondes",
+  "note": "Faire taper la barre une première fois avec tout le groupe. Avec les deux tirets devant le mot, le filtre répond par une erreur."
+ },
+ {
+  "id": "m03-int-commande",
+  "titre": "Une demande, un nom",
+  "note": "Faire le lien avec la skill lue au module précédent : une méthode rangée dans un fichier. Ici, chacun fabrique la sienne."
+ },
+ {
+  "id": "m03-anatomie",
+  "titre": "Une commande maison est un fichier",
+  "note": "Le nom du dossier fait la commande. $ARGUMENTS est une place vide que la saisie remplit."
+ },
+ {
+  "id": "m03-nom-pris",
+  "titre": "Un nom déjà pris coûte une commande",
+  "note": "Demander au groupe trois noms pour une commande qui range des avis clients."
+ },
+ {
+  "id": "m03-int-ameliorer",
+  "titre": "Elle rate ? Tant mieux",
+  "note": "Transition. Une commande qui rate pendant l'essai ne rate plus chez un client."
+ },
+ {
+  "id": "m03-trois-cas",
+  "titre": "Facile, tordu, impossible",
+  "note": "Insister sur la troisième carte. C'est elle qui servira dans l'exercice, avec la Banane."
+ },
+ {
+  "id": "m03-phrase-responsable",
+  "titre": "Du défaut à la phrase",
+  "note": "Ces mots partent d'une bonne intention : gagner du temps. Ils retirent la permission de s'arrêter."
+ },
+ {
+  "id": "m03-int-planifier",
+  "titre": "Une demande qui revient",
+  "note": "Demander à chacun une vérification qu'il refait trop souvent. Cette partie apprend à la confier à Claude, puis à l'arrêter."
+ },
+ {
+  "id": "m03-loop",
+  "titre": "/loop : un rythme, une demande",
+  "note": "Chaque passage consomme le forfait. Demander un constat, pas une correction."
+ },
+ {
+  "id": "m03-local-cloud",
+  "titre": "Quel ordinateur est allumé ?",
+  "note": "Deux questions suffisent pour choisir : où sont les fichiers, et qui reste allumé ?"
+ },
+ {
+  "id": "m03-int-mcp",
+  "titre": "Une porte, une ligne",
+  "note": "Rappeler le mot du module précédent : un MCP est une porte. Aujourd'hui, chacun en ouvre une, publique et en lecture seule."
+ },
+ {
+  "id": "m03-mcp-ajouter",
+  "titre": "Un MCP se branche en une ligne",
+  "note": "Tout le monde branche claude-code-docs : public, lecture seule, sans compte. Erreur « unknown option '-y' » : les deux tirets manquent, ou PowerShell les a retirés (installation npm)."
+ },
+ {
+  "id": "m03-mcp-etat",
+  "titre": "La porte est ouverte ?",
+  "note": "Prévoir la capture sans aucun autre serveur branché, pour ne montrer aucun compte réel."
+ },
+ {
+  "id": "m03-int-hook",
+  "titre": "Un gardien qui n'oublie pas",
+  "note": "Dernière partie. Annoncer le gardien, puis le choix entre les cinq outils, puis l'exercice de trente minutes."
+ },
+ {
+  "id": "m03-hook-moment",
+  "titre": "Le hook passe avant l'écriture",
+  "note": "Une règle de CLAUDE.md est lue par Claude, qui peut l'oublier. Un hook est lancé par le programme, à chaque fois."
+ },
+ {
+  "id": "m03-hook-bio",
+  "titre": "Bloquer « bio certifié » avant l'écriture",
+  "note": "Demander ce qui échappe au hook : une commande du terminal, un synonyme, une image."
+ },
+ {
+  "id": "m03-qui-fait-quoi",
+  "titre": "Cinq outils, cinq moments",
+  "note": "Donner un besoin, faire voter le groupe, puis dévoiler. Trois besoins suffisent."
+ },
+ {
+  "id": "m03-exercice",
+  "titre": "Ta première commande, jusqu'à la Banane",
+  "note": "Laisser chacun trouver les mots avant de les nommer. La fiche Banane change d'un élève à l'autre : accroche inventée, ou manque signalé. Dans les deux cas, le fichier est de trop."
+ }
+]
