@@ -15,10 +15,10 @@ button { font: inherit; color: inherit; background: #1D1A2B; border: 1px solid #
 button:hover { background: #2A2540; }
 button:focus-visible, a:focus-visible { outline: 3px solid #FB923C; outline-offset: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-main { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-.scene { display: grid; place-items: center; min-height: 0; padding: 1rem 1rem 0; }
+main { height: 100%; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+.scene { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-height: 0; padding: 1rem 1rem 0; }
 .scene img { width: 100%; height: 100%; cursor: pointer; }
-.barre { display: flex; gap: .75rem; align-items: center; justify-content: center; padding: .7rem 1rem; }
+.barre { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: center; padding: .7rem 1rem; }
 .compteur { min-width: 5.5rem; text-align: center; font-variant-numeric: tabular-nums; }
 .plein .barre { display: none; } .plein .scene { padding: 0; }
 </style>
