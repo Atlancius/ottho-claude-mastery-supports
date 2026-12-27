@@ -1,0 +1,172 @@
+[
+ {
+  "id": "m06-couverture",
+  "titre": "Du brief au site qui tient",
+  "note": "Annoncer que tout se fait sans compte. La mise en ligne est facultative."
+ },
+ {
+  "id": "m06-cas-fictif",
+  "titre": "Tu vas casser ce site exprès",
+  "note": "Sur un vrai site, on n'ose pas retirer une protection pour voir. Ici, c'est l'exercice de fin."
+ },
+ {
+  "id": "m06-sept-etapes",
+  "titre": "Six étapes, un seul site",
+  "note": "Le but du site se compte : des demandes de revendeurs."
+ },
+ {
+  "id": "m06-fichier-hebergeur-adresse",
+  "titre": "Il manque deux choses à ta page",
+  "note": "Montrer une adresse file:/// puis une adresse en https. Demander ce que voit un ami qui reçoit la première."
+ },
+ {
+  "id": "m06-installer",
+  "titre": "Deux commandes, une seule fois",
+  "note": "Si la fiche du plugin s'ouvre : choisir Install for you (user scope). La commande de contrôle se tape dans le terminal, hors de Claude."
+ },
+ {
+  "id": "m06-int-decider",
+  "titre": "Décider avant de construire",
+  "note": "Transition. Demander à deux participants combien de pages ils feraient, et pourquoi."
+ },
+ {
+  "id": "m06-brief-questionne",
+  "titre": "Il te questionne avant d'écrire",
+  "note": "La contradiction 33 cl et 355 ml est dans le pack exprès. L'assistant la montre, il ne tranche pas seul."
+ },
+ {
+  "id": "m06-une-page-une-action",
+  "titre": "Une page, une question, une action",
+  "note": "Une page qui informe n'a pas besoin de pousser quelqu'un."
+ },
+ {
+  "id": "m06-avant-apres-accueil",
+  "titre": "Parle de lui, puis de toi",
+  "note": "Faire lire les deux à voix haute. Compter les phrases qui commencent par le nom de la marque."
+ },
+ {
+  "id": "m06-quatre-moments",
+  "titre": "Quatre moments, de haut en bas",
+  "note": "Montrer les quatre bandes sur la capture de l'accueil si elle est prête."
+ },
+ {
+  "id": "m06-bouton-precis",
+  "titre": "Lis le bouton tout seul",
+  "note": "Cacher la page, ne montrer que les boutons. Demander ce qui se passe après le clic."
+ },
+ {
+  "id": "m06-int-construire",
+  "titre": "Construire sur ton ordinateur",
+  "note": "Transition."
+ },
+ {
+  "id": "m06-une-puis-sept",
+  "titre": "Une page, puis les sept autres",
+  "note": "Notre essai : deux minutes pour l'accueil, trois pour les sept autres."
+ },
+ {
+  "id": "m06-charte-variables",
+  "titre": "Une ligne change toutes les pages",
+  "note": "Faire l'essai en direct : c'est le moment le plus parlant du chapitre. Remettre la bonne valeur devant eux."
+ },
+ {
+  "id": "m06-telephone",
+  "titre": "La même page, trois fois moins large",
+  "note": "Montrer le raccourci du navigateur. Rétrécir la fenêtre à la main ne descend pas assez bas."
+ },
+ {
+  "id": "m06-image-quatre-points",
+  "titre": "Quatre points pour chaque image",
+  "note": "Lire le texte alternatif à voix haute, sans montrer la photo, et demander de la dessiner."
+ },
+ {
+  "id": "m06-int-formulaire",
+  "titre": "Un formulaire qui résiste",
+  "note": "Transition. Demander ce qu'un plaisantin mettrait dans un champ libre."
+ },
+ {
+  "id": "m06-trajet",
+  "titre": "Trois étapes entre le clic et ta boîte",
+  "note": "Le premier contrôle aide, le second protège."
+ },
+ {
+  "id": "m06-echappement",
+  "titre": "Le code devient une phrase",
+  "note": "Le mot injection veut dire : le texte d'un inconnu est devenu un ordre."
+ },
+ {
+  "id": "m06-huit-attaques",
+  "titre": "Huit demandes d'un coup",
+  "note": "Les codes viennent de notre essai. Faire lire 400, 403, 405 et 413 dans le tableau de l'élève."
+ },
+ {
+  "id": "m06-donnees",
+  "titre": "Quatre réponses avant le bouton",
+  "note": "Dans notre essai, la durée manquait. C'est l'oubli le plus courant."
+ },
+ {
+  "id": "m06-int-google",
+  "titre": "Lisible par Google, caché quand même",
+  "note": "Transition."
+ },
+ {
+  "id": "m06-lit-range-propose",
+  "titre": "Google lit, range, puis propose",
+  "note": "Dire que l'étape 2 est celle que noindex empêche."
+ },
+ {
+  "id": "m06-trois-balises",
+  "titre": "Trois balises, trois rôles",
+  "note": "Aucune longueur maximale chez Google : le titre est coupé si l'écran est étroit."
+ },
+ {
+  "id": "m06-noindex",
+  "titre": "« Ne me range pas », écrit deux fois",
+  "note": "Si le robot n'entre pas, il ne lit jamais la demande écrite à l'intérieur. Sous Windows, taper curl.exe."
+ },
+ {
+  "id": "m06-audit-dix-points",
+  "titre": "Le programme compte, toi tu juges",
+  "note": "Lighthouse compte noindex comme un défaut. Sur ce site, c'est voulu."
+ },
+ {
+  "id": "m06-int-en-ligne",
+  "titre": "Mettre en ligne, si tu le veux",
+  "note": "Dire clairement que l'exercice final se fait sans ce chapitre."
+ },
+ {
+  "id": "m06-ce-qui-part",
+  "titre": "La marque est inventée, le compte est à toi",
+  "note": "Vercel gratuit : usage personnel, non commercial. Le premier envoi d'un projet est public. Compte Brevo neuf : demander l'activation de l'envoi transactionnel dès maintenant, un ou deux jours ouvrés."
+ },
+ {
+  "id": "m06-cle-avant-apres",
+  "titre": "La clé ne passe pas par Claude",
+  "note": "Ne montrer aucune vraie clé à l'écran, même périmée."
+ },
+ {
+  "id": "m06-publier",
+  "titre": "Ce que tape Claude, ce que tu tapes",
+  "note": "Sur l'adresse longue, Vercel pose noindex lui-même : la preuve ne vaudrait rien. Sous Windows, taper vercel.cmd à la place de vercel. L'offre à choisir est Hobby."
+ },
+ {
+  "id": "m06-regle-pare-feu",
+  "titre": "Une règle, et le bouton Publish",
+  "note": "Capture à faire sur un compte de démonstration, nom du compte masqué. L'offre gratuite donne une règle de ce type par projet."
+ },
+ {
+  "id": "m06-revenir-en-arriere",
+  "titre": "Répare d'abord ce que voit le visiteur",
+  "note": "Le piège est l'étape 4 : après un retour, une mise en ligne ne remplace plus le site toute seule."
+ },
+ {
+  "id": "m06-exercice",
+  "titre": "Casse le formulaire revendeurs",
+  "note": "Rappeler la loi avant de lancer. Laisser chacun noter ses résultats avant de montrer les nôtres."
+ },
+ {
+  "id": "m06-faille-ouverte-fermee",
+  "titre": "Un mot retiré, et la porte est ouverte",
+  "note": "La page ne prévient pas, les tests oui. Ils restent dans site/tests/, avec ou sans l'assistant."
+ }
+]

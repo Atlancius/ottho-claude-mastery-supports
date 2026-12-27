@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Claude + Site Web</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0B0A12; color: #F4F1FB; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+a { color: #C4B5FD; }
+button { font: inherit; color: inherit; background: #1D1A2B; border: 1px solid #4A4366; border-radius: 999px; padding: .5rem 1.1rem; cursor: pointer; }
+button:hover { background: #2A2540; }
+button:focus-visible, a:focus-visible { outline: 3px solid #FB923C; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+main { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.scene { display: grid; place-items: center; min-height: 0; padding: 1rem 1rem 0; }
+.scene img { width: 100%; height: 100%; cursor: pointer; }
+.barre { display: flex; gap: .75rem; align-items: center; justify-content: center; padding: .7rem 1rem; }
+.compteur { min-width: 5.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.plein .barre { display: none; } .plein .scene { padding: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="sr">Claude + Site Web</h1>
+  <div class="scene"><img id="slide" alt=""></div>
+  <nav class="barre" aria-label="Navigation des slides">
+    <button id="prec" aria-label="Slide précédente">&larr;</button>
+    <span class="compteur" id="compteur" aria-live="polite"></span>
+    <button id="suiv" aria-label="Slide suivante">&rarr;</button>
+    <button id="plein">Plein écran (F)</button>
+    <a href="presenter.html" target="ottho-presentateur">Vue présentateur</a>
+  </nav>
+</main>
+<script>
+const SLIDES = [{"src": "slides/m06-couverture.webp", "titre": "Du brief au site qui tient", "note": "Annoncer que tout se fait sans compte. La mise en ligne est facultative."}, {"src": "slides/m06-cas-fictif.webp", "titre": "Tu vas casser ce site exprès", "note": "Sur un vrai site, on n'ose pas retirer une protection pour voir. Ici, c'est l'exercice de fin."}, {"src": "slides/m06-sept-etapes.webp", "titre": "Six étapes, un seul site", "note": "Le but du site se compte : des demandes de revendeurs."}, {"src": "slides/m06-fichier-hebergeur-adresse.webp", "titre": "Il manque deux choses à ta page", "note": "Montrer une adresse file:/// puis une adresse en https. Demander ce que voit un ami qui reçoit la première."}, {"src": "slides/m06-installer.webp", "titre": "Deux commandes, une seule fois", "note": "Si la fiche du plugin s'ouvre : choisir Install for you (user scope). La commande de contrôle se tape dans le terminal, hors de Claude."}, {"src": "slides/m06-int-decider.webp", "titre": "Décider avant de construire", "note": "Transition. Demander à deux participants combien de pages ils feraient, et pourquoi."}, {"src": "slides/m06-brief-questionne.webp", "titre": "Il te questionne avant d'écrire", "note": "La contradiction 33 cl et 355 ml est dans le pack exprès. L'assistant la montre, il ne tranche pas seul."}, {"src": "slides/m06-une-page-une-action.webp", "titre": "Une page, une question, une action", "note": "Une page qui informe n'a pas besoin de pousser quelqu'un."}, {"src": "slides/m06-avant-apres-accueil.webp", "titre": "Parle de lui, puis de toi", "note": "Faire lire les deux à voix haute. Compter les phrases qui commencent par le nom de la marque."}, {"src": "slides/m06-quatre-moments.webp", "titre": "Quatre moments, de haut en bas", "note": "Montrer les quatre bandes sur la capture de l'accueil si elle est prête."}, {"src": "slides/m06-bouton-precis.webp", "titre": "Lis le bouton tout seul", "note": "Cacher la page, ne montrer que les boutons. Demander ce qui se passe après le clic."}, {"src": "slides/m06-int-construire.webp", "titre": "Construire sur ton ordinateur", "note": "Transition."}, {"src": "slides/m06-une-puis-sept.webp", "titre": "Une page, puis les sept autres", "note": "Notre essai : deux minutes pour l'accueil, trois pour les sept autres."}, {"src": "slides/m06-charte-variables.webp", "titre": "Une ligne change toutes les pages", "note": "Faire l'essai en direct : c'est le moment le plus parlant du chapitre. Remettre la bonne valeur devant eux."}, {"src": "slides/m06-telephone.webp", "titre": "La même page, trois fois moins large", "note": "Montrer le raccourci du navigateur. Rétrécir la fenêtre à la main ne descend pas assez bas."}, {"src": "slides/m06-image-quatre-points.webp", "titre": "Quatre points pour chaque image", "note": "Lire le texte alternatif à voix haute, sans montrer la photo, et demander de la dessiner."}, {"src": "slides/m06-int-formulaire.webp", "titre": "Un formulaire qui résiste", "note": "Transition. Demander ce qu'un plaisantin mettrait dans un champ libre."}, {"src": "slides/m06-trajet.webp", "titre": "Trois étapes entre le clic et ta boîte", "note": "Le premier contrôle aide, le second protège."}, {"src": "slides/m06-echappement.webp", "titre": "Le code devient une phrase", "note": "Le mot injection veut dire : le texte d'un inconnu est devenu un ordre."}, {"src": "slides/m06-huit-attaques.webp", "titre": "Huit demandes d'un coup", "note": "Les codes viennent de notre essai. Faire lire 400, 403, 405 et 413 dans le tableau de l'élève."}, {"src": "slides/m06-donnees.webp", "titre": "Quatre réponses avant le bouton", "note": "Dans notre essai, la durée manquait. C'est l'oubli le plus courant."}, {"src": "slides/m06-int-google.webp", "titre": "Lisible par Google, caché quand même", "note": "Transition."}, {"src": "slides/m06-lit-range-propose.webp", "titre": "Google lit, range, puis propose", "note": "Dire que l'étape 2 est celle que noindex empêche."}, {"src": "slides/m06-trois-balises.webp", "titre": "Trois balises, trois rôles", "note": "Aucune longueur maximale chez Google : le titre est coupé si l'écran est étroit."}, {"src": "slides/m06-noindex.webp", "titre": "« Ne me range pas », écrit deux fois", "note": "Si le robot n'entre pas, il ne lit jamais la demande écrite à l'intérieur. Sous Windows, taper curl.exe."}, {"src": "slides/m06-audit-dix-points.webp", "titre": "Le programme compte, toi tu juges", "note": "Lighthouse compte noindex comme un défaut. Sur ce site, c'est voulu."}, {"src": "slides/m06-int-en-ligne.webp", "titre": "Mettre en ligne, si tu le veux", "note": "Dire clairement que l'exercice final se fait sans ce chapitre."}, {"src": "slides/m06-ce-qui-part.webp", "titre": "La marque est inventée, le compte est à toi", "note": "Vercel gratuit : usage personnel, non commercial. Le premier envoi d'un projet est public. Compte Brevo neuf : demander l'activation de l'envoi transactionnel dès maintenant, un ou deux jours ouvrés."}, {"src": "slides/m06-cle-avant-apres.webp", "titre": "La clé ne passe pas par Claude", "note": "Ne montrer aucune vraie clé à l'écran, même périmée."}, {"src": "slides/m06-publier.webp", "titre": "Ce que tape Claude, ce que tu tapes", "note": "Sur l'adresse longue, Vercel pose noindex lui-même : la preuve ne vaudrait rien. Sous Windows, taper vercel.cmd à la place de vercel. L'offre à choisir est Hobby."}, {"src": "slides/m06-regle-pare-feu.webp", "titre": "Une règle, et le bouton Publish", "note": "Capture à faire sur un compte de démonstration, nom du compte masqué. L'offre gratuite donne une règle de ce type par projet."}, {"src": "slides/m06-revenir-en-arriere.webp", "titre": "Répare d'abord ce que voit le visiteur", "note": "Le piège est l'étape 4 : après un retour, une mise en ligne ne remplace plus le site toute seule."}, {"src": "slides/m06-exercice.webp", "titre": "Casse le formulaire revendeurs", "note": "Rappeler la loi avant de lancer. Laisser chacun noter ses résultats avant de montrer les nôtres."}, {"src": "slides/m06-faille-ouverte-fermee.webp", "titre": "Un mot retiré, et la porte est ouverte", "note": "La page ne prévient pas, les tests oui. Ils restent dans site/tests/, avec ou sans l'assistant."}];
+const canal = "BroadcastChannel" in window ? new BroadcastChannel("ottho-mastery-06") : null;
+const el = (id) => document.getElementById(id);
+const depuisAdresse = () => { const n = parseInt(location.hash.slice(1), 10); return n >= 1 && n <= SLIDES.length ? n - 1 : 0; };
+let i = depuisAdresse();
+function aller(n, diffuser = true) {
+  i = Math.max(0, Math.min(SLIDES.length - 1, n));
+  history.replaceState(null, "", "#" + (i + 1));
+  afficher();
+  if (diffuser) canal?.postMessage({ i });
+}
+function image(cible, s) { cible.src = s.src; cible.alt = s.titre; }
+function precharger() { for (const n of [i + 1, i + 2, i - 1]) if (SLIDES[n]) new Image().src = SLIDES[n].src; }
+if (canal) {
+  canal.onmessage = ({ data }) => {
+    if (data.demande) canal.postMessage({ i });
+    else if (Number.isInteger(data.i)) aller(data.i, false);
+  };
+  if (!location.hash) canal.postMessage({ demande: true }); // une fenêtre ouverte en cours de route rejoint l'autre
+}
+addEventListener("hashchange", () => aller(depuisAdresse()));
+addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === " " && e.target.closest("button, a")) return; // Espace active le bouton choisi au clavier
+  const pas = { ArrowRight: i + 1, ArrowDown: i + 1, PageDown: i + 1, " ": e.shiftKey ? i - 1 : i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, PageUp: i - 1, Home: 0, End: SLIDES.length - 1 }[e.key];
+  if (pas === undefined) return;
+  e.preventDefault();
+  aller(pas);
+});
+el("prec").onclick = () => aller(i - 1);
+el("suiv").onclick = () => aller(i + 1);
+function afficher() {
+  image(el("slide"), SLIDES[i]);
+  el("compteur").textContent = (i + 1) + " / " + SLIDES.length;
+  document.title = (i + 1) + ". " + SLIDES[i].titre;
+  precharger();
+}
+el("slide").onclick = () => aller(i + 1);
+const basculer = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+el("plein").onclick = basculer;
+addEventListener("keydown", (e) => { if (e.key.toLowerCase() === "f" && !e.ctrlKey && !e.metaKey && !e.altKey) basculer(); });
+document.addEventListener("fullscreenchange", () => document.body.classList.toggle("plein", !!document.fullscreenElement));
+afficher();
+</script>
+</body>
+</html>
