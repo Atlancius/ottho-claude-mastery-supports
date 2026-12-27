@@ -1,0 +1,127 @@
+[
+ {
+  "id": "m01-accueil-couverture",
+  "titre": "Une marque à lancer, Claude à tes côtés",
+  "note": "Présenter le formateur, puis annoncer la règle du jour : on fabrique, on ne regarde pas seulement."
+ },
+ {
+  "id": "m01-accueil-cas-fictif",
+  "titre": "Tu t'entraînes sur un cas fictif",
+  "note": "Demander qui a déjà hésité à essayer un outil sur le site d'un client. C'est exactement ce que le cas inventé supprime."
+ },
+ {
+  "id": "m01-accueil-carnet",
+  "titre": "Ton projet attend, ton carnet le prépare",
+  "note": "Faire dire la règle par un participant : une ligne doit servir à n'importe quel projet."
+ },
+ {
+  "id": "m01-accueil-dix-modules",
+  "titre": "Dix modules, une seule marque à lancer",
+  "note": "Ne pas détailler les outils. Montrer que chaque pièce sert à la suivante."
+ },
+ {
+  "id": "m01-accueil-seance",
+  "titre": "Chaque séance finit par un exercice",
+  "note": "L'exercice de fin prépare le module suivant. Prévenir que le sauter bloque la suite."
+ },
+ {
+  "id": "m01-accueil-espace",
+  "titre": "Ton espace de formation en un écran",
+  "note": "Ouvrir l'espace de formation en direct, à côté de la slide, et montrer les quatre endroits dans l'ordre. Aucun nom d'élève à l'écran."
+ },
+ {
+  "id": "m01-accueil-canal",
+  "titre": "Une question, un seul canal",
+  "note": "Donner de vive voix le nom du canal de la cohorte. Faire dire à un participant ce que contient une bonne question."
+ },
+ {
+  "id": "m01-accueil-trois-gestes",
+  "titre": "Trois gestes avant la première séance",
+  "note": "Administratif, deux minutes. Rester disponible après la séance pour les cas particuliers."
+ },
+ {
+  "id": "m01-accueil-premiere-ligne",
+  "titre": "Ton premier rendu : une ligne de carnet",
+  "note": "Faire l'extraction en direct, sur Windows puis sur Mac, avec le double dossier montré exprès."
+ },
+ {
+  "id": "m01-couverture",
+  "titre": "Claude Code répond sur ta machine",
+  "note": "Annoncer le fichier de fin : fiche-marque.md."
+ },
+ {
+  "id": "m01-cas-fictif",
+  "titre": "Natura Fizz ouvre son atelier",
+  "note": "Ne pas dire où est le piège, même si quelqu'un l'a déjà vu."
+ },
+ {
+  "id": "m01-dossier",
+  "titre": "Un dossier dans Documents, pas deux",
+  "note": "Faire ouvrir le dossier par tout le monde et compter : deux fichiers, quatre dossiers."
+ },
+ {
+  "id": "m01-qui-agit",
+  "titre": "Un chatbot répond, un agent agit",
+  "note": "Faire la démonstration : la même demande dans le navigateur, puis dans Claude Code."
+ },
+ {
+  "id": "m01-trois-portes",
+  "titre": "Trois portes, un seul agent",
+  "note": "Rassurer ceux qui prennent l'application : les demandes à écrire sont les mêmes."
+ },
+ {
+  "id": "m01-terminal",
+  "titre": "Trois commandes suffisent au terminal",
+  "note": "Faire taper cd introuvable à tout le monde. On apprend plus vite après une erreur sans conséquence."
+ },
+ {
+  "id": "m01-windows",
+  "titre": "Windows : une ligne dans PowerShell",
+  "note": "Rien ne bouge pendant le téléchargement : prévenir avant de lancer. Ceux qui lisent Setup notes collent les deux lignes PATH."
+ },
+ {
+  "id": "m01-mac",
+  "titre": "Mac : une ligne dans le Terminal",
+  "note": "Fermer la fenêtre et en ouvrir une neuve avant de vérifier."
+ },
+ {
+  "id": "m01-node-git",
+  "titre": "Node.js pour la suite, Git si tu veux",
+  "note": "Si npm est bloqué dans PowerShell : npm.cmd fait la même chose."
+ },
+ {
+  "id": "m01-messages",
+  "titre": "Trois mots du message, un geste",
+  "note": "Messages relevés sur un Windows en français. Faire provoquer claud --version à tout le monde."
+ },
+ {
+  "id": "m01-connexion",
+  "titre": "Connecte-toi une fois, dans le navigateur",
+  "note": "La deuxième ligne, Anthropic Console account, facture à l'usage. Vérifier que personne ne la choisit."
+ },
+ {
+  "id": "m01-confiance",
+  "titre": "La flèche est sur « No » : descends",
+  "note": "Écran relevé le 27 décembre 2026 : Entrée tout de suite ferme Claude. Dire de relancer claude, rien n'est perdu."
+ },
+ {
+  "id": "m01-doctor",
+  "titre": "claude doctor : cherche une seule ligne",
+  "note": "La commande lit et ne change rien."
+ },
+ {
+  "id": "m01-deux-invites",
+  "titre": "Le terminal attend une commande, Claude une phrase",
+  "note": "Faire écrire « Bonjour Natura Fizz » aux deux endroits."
+ },
+ {
+  "id": "m01-premiere-demande",
+  "titre": "Première demande : regarde, ne modifie rien",
+  "note": "Première habitude du cours : le fichier fait foi, pas le récit."
+ },
+ {
+  "id": "m01-exercice",
+  "titre": "Rencontre ta marque",
+  "note": "Ne pas donner la réponse avant que tout le monde ait cherché. En correction : à l'étape 1, qui avait été prévenu par Claude ? Une fiche vaut ce que valent ses sources."
+ }
+]

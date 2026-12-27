@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Installer Claude Code</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0B0A12; color: #F4F1FB; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+a { color: #C4B5FD; }
+button { font: inherit; color: inherit; background: #1D1A2B; border: 1px solid #4A4366; border-radius: 999px; padding: .5rem 1.1rem; cursor: pointer; }
+button:hover { background: #2A2540; }
+button:focus-visible, a:focus-visible { outline: 3px solid #FB923C; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+main { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.scene { display: grid; place-items: center; min-height: 0; padding: 1rem 1rem 0; }
+.scene img { width: 100%; height: 100%; cursor: pointer; }
+.barre { display: flex; gap: .75rem; align-items: center; justify-content: center; padding: .7rem 1rem; }
+.compteur { min-width: 5.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.plein .barre { display: none; } .plein .scene { padding: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="sr">Installer Claude Code</h1>
+  <div class="scene"><img id="slide" alt=""></div>
+  <nav class="barre" aria-label="Navigation des slides">
+    <button id="prec" aria-label="Slide précédente">&larr;</button>
+    <span class="compteur" id="compteur" aria-live="polite"></span>
+    <button id="suiv" aria-label="Slide suivante">&rarr;</button>
+    <button id="plein">Plein écran (F)</button>
+    <a href="presenter.html" target="ottho-presentateur">Vue présentateur</a>
+  </nav>
+</main>
+<script>
+const SLIDES = [{"src": "slides/m01-accueil-couverture.webp", "titre": "Une marque à lancer, Claude à tes côtés", "note": "Présenter le formateur, puis annoncer la règle du jour : on fabrique, on ne regarde pas seulement."}, {"src": "slides/m01-accueil-cas-fictif.webp", "titre": "Tu t'entraînes sur un cas fictif", "note": "Demander qui a déjà hésité à essayer un outil sur le site d'un client. C'est exactement ce que le cas inventé supprime."}, {"src": "slides/m01-accueil-carnet.webp", "titre": "Ton projet attend, ton carnet le prépare", "note": "Faire dire la règle par un participant : une ligne doit servir à n'importe quel projet."}, {"src": "slides/m01-accueil-dix-modules.webp", "titre": "Dix modules, une seule marque à lancer", "note": "Ne pas détailler les outils. Montrer que chaque pièce sert à la suivante."}, {"src": "slides/m01-accueil-seance.webp", "titre": "Chaque séance finit par un exercice", "note": "L'exercice de fin prépare le module suivant. Prévenir que le sauter bloque la suite."}, {"src": "slides/m01-accueil-espace.webp", "titre": "Ton espace de formation en un écran", "note": "Ouvrir l'espace de formation en direct, à côté de la slide, et montrer les quatre endroits dans l'ordre. Aucun nom d'élève à l'écran."}, {"src": "slides/m01-accueil-canal.webp", "titre": "Une question, un seul canal", "note": "Donner de vive voix le nom du canal de la cohorte. Faire dire à un participant ce que contient une bonne question."}, {"src": "slides/m01-accueil-trois-gestes.webp", "titre": "Trois gestes avant la première séance", "note": "Administratif, deux minutes. Rester disponible après la séance pour les cas particuliers."}, {"src": "slides/m01-accueil-premiere-ligne.webp", "titre": "Ton premier rendu : une ligne de carnet", "note": "Faire l'extraction en direct, sur Windows puis sur Mac, avec le double dossier montré exprès."}, {"src": "slides/m01-couverture.webp", "titre": "Claude Code répond sur ta machine", "note": "Annoncer le fichier de fin : fiche-marque.md."}, {"src": "slides/m01-cas-fictif.webp", "titre": "Natura Fizz ouvre son atelier", "note": "Ne pas dire où est le piège, même si quelqu'un l'a déjà vu."}, {"src": "slides/m01-dossier.webp", "titre": "Un dossier dans Documents, pas deux", "note": "Faire ouvrir le dossier par tout le monde et compter : deux fichiers, quatre dossiers."}, {"src": "slides/m01-qui-agit.webp", "titre": "Un chatbot répond, un agent agit", "note": "Faire la démonstration : la même demande dans le navigateur, puis dans Claude Code."}, {"src": "slides/m01-trois-portes.webp", "titre": "Trois portes, un seul agent", "note": "Rassurer ceux qui prennent l'application : les demandes à écrire sont les mêmes."}, {"src": "slides/m01-terminal.webp", "titre": "Trois commandes suffisent au terminal", "note": "Faire taper cd introuvable à tout le monde. On apprend plus vite après une erreur sans conséquence."}, {"src": "slides/m01-windows.webp", "titre": "Windows : une ligne dans PowerShell", "note": "Rien ne bouge pendant le téléchargement : prévenir avant de lancer. Ceux qui lisent Setup notes collent les deux lignes PATH."}, {"src": "slides/m01-mac.webp", "titre": "Mac : une ligne dans le Terminal", "note": "Fermer la fenêtre et en ouvrir une neuve avant de vérifier."}, {"src": "slides/m01-node-git.webp", "titre": "Node.js pour la suite, Git si tu veux", "note": "Si npm est bloqué dans PowerShell : npm.cmd fait la même chose."}, {"src": "slides/m01-messages.webp", "titre": "Trois mots du message, un geste", "note": "Messages relevés sur un Windows en français. Faire provoquer claud --version à tout le monde."}, {"src": "slides/m01-connexion.webp", "titre": "Connecte-toi une fois, dans le navigateur", "note": "La deuxième ligne, Anthropic Console account, facture à l'usage. Vérifier que personne ne la choisit."}, {"src": "slides/m01-confiance.webp", "titre": "La flèche est sur « No » : descends", "note": "Écran relevé le 27 décembre 2026 : Entrée tout de suite ferme Claude. Dire de relancer claude, rien n'est perdu."}, {"src": "slides/m01-doctor.webp", "titre": "claude doctor : cherche une seule ligne", "note": "La commande lit et ne change rien."}, {"src": "slides/m01-deux-invites.webp", "titre": "Le terminal attend une commande, Claude une phrase", "note": "Faire écrire « Bonjour Natura Fizz » aux deux endroits."}, {"src": "slides/m01-premiere-demande.webp", "titre": "Première demande : regarde, ne modifie rien", "note": "Première habitude du cours : le fichier fait foi, pas le récit."}, {"src": "slides/m01-exercice.webp", "titre": "Rencontre ta marque", "note": "Ne pas donner la réponse avant que tout le monde ait cherché. En correction : à l'étape 1, qui avait été prévenu par Claude ? Une fiche vaut ce que valent ses sources."}];
+const canal = "BroadcastChannel" in window ? new BroadcastChannel("ottho-mastery-01") : null;
+const el = (id) => document.getElementById(id);
+const depuisAdresse = () => { const n = parseInt(location.hash.slice(1), 10); return n >= 1 && n <= SLIDES.length ? n - 1 : 0; };
+let i = depuisAdresse();
+function aller(n, diffuser = true) {
+  i = Math.max(0, Math.min(SLIDES.length - 1, n));
+  history.replaceState(null, "", "#" + (i + 1));
+  afficher();
+  if (diffuser) canal?.postMessage({ i });
+}
+function image(cible, s) { cible.src = s.src; cible.alt = s.titre; }
+function precharger() { for (const n of [i + 1, i + 2, i - 1]) if (SLIDES[n]) new Image().src = SLIDES[n].src; }
+if (canal) {
+  canal.onmessage = ({ data }) => {
+    if (data.demande) canal.postMessage({ i });
+    else if (Number.isInteger(data.i)) aller(data.i, false);
+  };
+  if (!location.hash) canal.postMessage({ demande: true }); // une fenêtre ouverte en cours de route rejoint l'autre
+}
+addEventListener("hashchange", () => aller(depuisAdresse()));
+addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === " " && e.target.closest("button, a")) return; // Espace active le bouton choisi au clavier
+  const pas = { ArrowRight: i + 1, ArrowDown: i + 1, PageDown: i + 1, " ": e.shiftKey ? i - 1 : i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, PageUp: i - 1, Home: 0, End: SLIDES.length - 1 }[e.key];
+  if (pas === undefined) return;
+  e.preventDefault();
+  aller(pas);
+});
+el("prec").onclick = () => aller(i - 1);
+el("suiv").onclick = () => aller(i + 1);
+function afficher() {
+  image(el("slide"), SLIDES[i]);
+  el("compteur").textContent = (i + 1) + " / " + SLIDES.length;
+  document.title = (i + 1) + ". " + SLIDES[i].titre;
+  precharger();
+}
+el("slide").onclick = () => aller(i + 1);
+const basculer = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+el("plein").onclick = basculer;
+addEventListener("keydown", (e) => { if (e.key.toLowerCase() === "f" && !e.ctrlKey && !e.metaKey && !e.altKey) basculer(); });
+document.addEventListener("fullscreenchange", () => document.body.classList.toggle("plein", !!document.fullscreenElement));
+afficher();
+</script>
+</body>
+</html>
