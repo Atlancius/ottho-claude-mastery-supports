@@ -1,0 +1,142 @@
+[
+ {
+  "id": "m10-couverture",
+  "titre": "Des chiffres qui décident quelque chose",
+  "note": "Dernier module. Annoncer aussi la fin : le tri du carnet et le passage à son propre projet."
+ },
+ {
+  "id": "m10-cas-fictif",
+  "titre": "Trois mois de chiffres, tous inventés",
+  "note": "Dire pourquoi : sur ses propres chiffres, on cherche une bonne nouvelle. Sur ceux d'une autre marque, on cherche la vérité."
+ },
+ {
+  "id": "m10-quatre-moments",
+  "titre": "Quatre moments, quatre compteurs",
+  "note": "Suivre la même personne du début à la fin. Demander à chaque étape : qui l'a vue passer ?"
+ },
+ {
+  "id": "m10-trois-chiffres",
+  "titre": "S'il doublait, qu'est-ce que tu changerais ?",
+  "note": "Faire proposer un chiffre par la salle et lui appliquer le test. Écrire le pronostic avant de passer à la suite."
+ },
+ {
+  "id": "m10-int-accord",
+  "titre": "Le visiteur décide d'être compté",
+  "note": "Transition. Demander qui clique sur « Tout refuser » sur les sites qu'il visite."
+ },
+ {
+  "id": "m10-attend-un-oui",
+  "titre": "Pas de oui, pas de mesure",
+  "note": "Règle de la CNIL, relue le 27 décembre 2026. Rappeler que le site de l'élève ne mesure personne."
+ },
+ {
+  "id": "m10-deux-compteurs",
+  "titre": "Trois demandes reçues, une seule vue",
+  "note": "À montrer après l'essai des participants, pas avant. Les deux nombres sont justes."
+ },
+ {
+  "id": "m10-trois-etages",
+  "titre": "Compte, propriété, flux",
+  "note": "Fiche pour plus tard. Rien n'est posé pendant la formation."
+ },
+ {
+  "id": "m10-int-compter",
+  "titre": "Compter sans se tromper",
+  "note": "Transition. Vérifier que chacun a écrit son pronostic."
+ },
+ {
+  "id": "m10-quatre-morceaux",
+  "titre": "Une demande de calcul en quatre morceaux",
+  "note": "Insister sur la dernière phrase : l'explication vient après, et c'est l'élève qui la cherche."
+ },
+ {
+  "id": "m10-etiquettes",
+  "titre": "Un lien nu, un lien étiqueté",
+  "note": "Les deux liens viennent des newsletters fictives du 15 septembre et du 8 octobre."
+ },
+ {
+  "id": "m10-vue-et-choisie",
+  "titre": "Vue souvent, choisie rarement",
+  "note": "Ne pas citer les pages de l'exercice : les participants les cherchent juste après."
+ },
+ {
+  "id": "m10-int-preuve",
+  "titre": "Ce qu'un chiffre prouve",
+  "note": "Transition. Lire à voix haute une phrase de bilan trop sûre d'elle."
+ },
+ {
+  "id": "m10-quatre-questions",
+  "titre": "Un chiffre bizarre a une date",
+  "note": "Faire répondre la salle question par question. Le journal de l'équipe répond à la troisième."
+ },
+ {
+  "id": "m10-prouve-probable-refuse",
+  "titre": "Prouvé, probable, refusé",
+  "note": "Exemple : deux restaurants en octobre, un en septembre. « Ils ont doublé » ne tient pas à une personne près."
+ },
+ {
+  "id": "m10-google-baisse",
+  "titre": "Google n'a pas baissé, le bandeau a changé",
+  "note": "À montrer après l'exercice, pas avant. Search Console s'arrête au 29 octobre : sur les mêmes jours, Google Analytics compte 114 visites, et 118 sur tout le mois."
+ },
+ {
+  "id": "m10-int-assistant",
+  "titre": "L'assistant du bilan",
+  "note": "Transition."
+ },
+ {
+  "id": "m10-installer",
+  "titre": "Deux commandes, une seule fois",
+  "note": "La commande de contrôle se tape dans le terminal, hors de Claude. Si la fiche du plugin s'ouvre : Install for you (user scope)."
+ },
+ {
+  "id": "m10-cinq-etapes",
+  "titre": "Cinq étapes, une question à la fois",
+  "note": "Il ne donne pas la réponse tout de suite. « Je ne sais pas » est une réponse prévue."
+ },
+ {
+  "id": "m10-quatre-voies",
+  "titre": "Quatre voies vers tes chiffres",
+  "note": "Prix relus le 27 décembre 2026. Commencer par l'export : aucun compte à relier à Claude."
+ },
+ {
+  "id": "m10-buffer-ou-treg",
+  "titre": "Où Buffer suffit, où Treg ajoute",
+  "note": "Renvoyer au module « Claude + Marketing » pour la comparaison complète. Le lien Treg de la formation est un lien partenaire : le dire."
+ },
+ {
+  "id": "m10-le-5-du-mois",
+  "titre": "Le 5 du mois, trente minutes",
+  "note": "Search Console met deux à trois jours. Le 1er au matin, la fin du mois manque."
+ },
+ {
+  "id": "m10-int-exercice",
+  "titre": "À toi de jouer",
+  "note": "Vérifier que chacun a installé l'assistant et laissé son parcours à la troisième étape."
+ },
+ {
+  "id": "m10-exercice",
+  "titre": "Trois pièges, une décision, un refus",
+  "note": "Ne donner aucun nombre pendant l'exercice. Laisser chercher cinq minutes avant le premier indice."
+ },
+ {
+  "id": "m10-neuf-ou-dix",
+  "titre": "Dix, moins quatre, plus trois",
+  "note": "À montrer après l'exercice, pas avant. Les 4 sont prouvés par le journal. Pour les 3, le refus de la mesure est probable."
+ },
+ {
+  "id": "m10-dix-modules",
+  "titre": "Dix lignes, dix cases",
+  "note": "Laisser chacun retrouver sa feuille. La mise en ligne et la base Airtable étaient facultatives : la case se coche sans elles. Demander quel module lui a appris le plus, et pourquoi."
+ },
+ {
+  "id": "m10-trois-tas",
+  "titre": "Je reprends, j'adapte, je laisse",
+  "note": "Le tri se fait à la main. Claude repère seulement les restes de l'exercice."
+ },
+ {
+  "id": "m10-une-seule-chose-traverse",
+  "titre": "Un seul fichier traverse",
+  "note": "Terminer par la date. Chacun l'écrit dans son carnet et dans son agenda avant de partir."
+ }
+]
