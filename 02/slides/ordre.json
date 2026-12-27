@@ -1,0 +1,167 @@
+[
+ {
+  "id": "m02-couverture",
+  "titre": "Ta première page, sans écrire de code",
+  "note": "Annoncer les deux fichiers de fin de module : CLAUDE.md et parfums.html. Rien d'autre à retenir pour l'instant."
+ },
+ {
+  "id": "m02-cas-fictif",
+  "titre": "Natura Fizz n'existe pas, et c'est voulu",
+  "note": "Dire pourquoi : on ose davantage sur un cas inventé, et tout le monde compare le même résultat."
+ },
+ {
+  "id": "m02-int-dossier",
+  "titre": "Un dossier, une demande, une page",
+  "note": "Transition. Vérifier que tout le monde a son dossier natura-fizz ouvert."
+ },
+ {
+  "id": "m02-un-dossier",
+  "titre": "Un dossier, un projet, une mémoire",
+  "note": "Ouvrir Claude au mauvais endroit est la première cause de « il ne trouve pas mes fichiers »."
+ },
+ {
+  "id": "m02-boucle",
+  "titre": "Demander, regarder, corriger",
+  "note": "Insister sur l'étape 2 : la réponse de Claude décrit son travail, la page le montre."
+ },
+ {
+  "id": "m02-deux-ouvertures",
+  "titre": "Ta page s'ouvre de deux façons",
+  "note": "localhost veut dire « cet ordinateur ». Un lien localhost envoyé à un ami ne marche pas chez lui."
+ },
+ {
+  "id": "m02-int-main",
+  "titre": "Garder la main",
+  "note": "Claude agit sur de vrais fichiers. Annoncer la partie : décider ce qu'il fait seul, revenir en arrière, choisir le modèle, surveiller la consommation."
+ },
+ {
+  "id": "m02-modes",
+  "titre": "Quatre modes de permission",
+  "note": "Mesuré dans la documentation le 27 décembre 2026 : une session neuve démarre en Auto. Faire appuyer tout le monde sur Maj+Tab et lire la ligne sous la saisie."
+ },
+ {
+  "id": "m02-rewind",
+  "titre": "Une bêtise ? /rewind",
+  "note": "Rappeler la limite : un fichier que Claude n'a jamais modifié, supprimé par une commande du terminal, ne revient pas. Never mind ramène à la liste sans rien changer."
+ },
+ {
+  "id": "m02-modele",
+  "titre": "Le bon modèle dépend de la tâche",
+  "note": "Le défaut et les noms changent : renvoyer à /model."
+ },
+ {
+  "id": "m02-effort",
+  "titre": "Plus d'effort : plus fouillé, plus lent",
+  "note": "Demander à la salle où placer « corrige une faute » puis « trouve pourquoi la page est cassée »."
+ },
+ {
+  "id": "m02-usage",
+  "titre": "/usage montre ce qu'il te reste",
+  "note": "Le montant estimé en dollars ne correspond pas à une facture quand on a un abonnement."
+ },
+ {
+  "id": "m02-int-demander",
+  "titre": "Bien demander",
+  "note": "La page existe. La suite : obtenir la bonne page du premier coup, avec des demandes plus courtes."
+ },
+ {
+  "id": "m02-quatre-morceaux",
+  "titre": "But, contexte, contraintes, preuve",
+  "note": "Montrer que la preuve est le morceau le plus souvent oublié."
+ },
+ {
+  "id": "m02-moins-de-regles",
+  "titre": "Moins de règles, plus de but",
+  "note": "Source : article d'Anthropic du 24 juillet 2026, plus de 80 % des consignes internes de Claude Code retirées sans perte mesurable sur leurs tests de code."
+ },
+ {
+  "id": "m02-plan",
+  "titre": "Lire d'abord, modifier ensuite",
+  "note": "Dans une fenêtre large, /plan peut ouvrir un panneau à droite : ne pas appuyer sur Entrée, le plan partirait, et Claude garde le mode en cours. D'où l'entrée par le terminal."
+ },
+ {
+  "id": "m02-int-memoire",
+  "titre": "Une mémoire pour la marque",
+  "note": "Demander à la salle : qui a déjà répété la même consigne trois jours de suite ? C'est ce que cette partie règle."
+ },
+ {
+  "id": "m02-nouvelle-session",
+  "titre": "Nouvelle session : la consigne a disparu",
+  "note": "Textes réels obtenus pendant nos essais. La deuxième session n'avait pas ouvert le brief."
+ },
+ {
+  "id": "m02-regle-verifiable",
+  "titre": "« Accrocheur », ça se vérifie ?",
+  "note": "Poser la question à voix haute : peux-tu répondre oui ou non en regardant la page ? Ne donner aucun chiffre ici : chacun mesure l'écart à la fin du module."
+ },
+ {
+  "id": "m02-global-local",
+  "titre": "Global : toi. Local : le projet.",
+  "note": "Test simple : si la règle serait fausse dans un autre projet, elle est locale."
+ },
+ {
+  "id": "m02-claude-md",
+  "titre": "Une mémoire courte, relue chaque fois",
+  "note": "Le fichier entier tient à l'écran. À la fin du module, il aura quatre règles : ne pas montrer les deux autres maintenant."
+ },
+ {
+  "id": "m02-int-session",
+  "titre": "Tenir la session",
+  "note": "Une session longue finit par se brouiller. Montrer comment la résumer, la vider et la retrouver demain."
+ },
+ {
+  "id": "m02-contexte",
+  "titre": "Le contexte se remplit à chaque message",
+  "note": "Chaque message renvoie toute la conversation. Une session qui traîne coûte plus."
+ },
+ {
+  "id": "m02-compact-clear",
+  "titre": "/compact résume, /clear repart à vide",
+  "note": "Corriger l'idée reçue : /clear ne supprime rien."
+ },
+ {
+  "id": "m02-reprendre",
+  "titre": "Demain, reprends où tu t'es arrêté",
+  "note": "Faire nommer la session du jour avant la pause."
+ },
+ {
+  "id": "m02-int-montrer",
+  "titre": "Montrer, parler, suivre",
+  "note": "Jusqu'ici, tout passait par le clavier. Annoncer les autres façons de parler à Claude : l'image, la voix, Chrome, le téléphone."
+ },
+ {
+  "id": "m02-image",
+  "titre": "Montre l'image au lieu de la décrire",
+  "note": "Faire essayer avec la capture de essais/bonjour.html."
+ },
+ {
+  "id": "m02-telephone",
+  "titre": "Ton téléphone suit la session",
+  "note": "Le travail reste sur l'ordinateur. Le téléphone est une fenêtre."
+ },
+ {
+  "id": "m02-int-outils",
+  "titre": "Skills et MCP, première approche",
+  "note": "Première approche seulement. Les skills et les MCP reviennent dans les modules suivants, avec de vrais cas."
+ },
+ {
+  "id": "m02-skill",
+  "titre": "Une skill se charge quand il le faut",
+  "note": "La première skill s'écrit au module Commandes CLI. Ici on reconnaît la forme."
+ },
+ {
+  "id": "m02-mcp",
+  "titre": "Un MCP relie Claude à un autre outil",
+  "note": "Rien à brancher aujourd'hui. Le premier MCP utile arrive avec le CRM de Natura Fizz."
+ },
+ {
+  "id": "m02-lire-avant",
+  "titre": "Lis avant d'installer",
+  "note": "Une skill donne des instructions à Claude sur ton ordinateur. Lire prend deux minutes."
+ },
+ {
+  "id": "m02-exercice",
+  "titre": "Donne une mémoire à la marque",
+  "note": "Laisser les participants comparer leurs mesures avant de donner les nôtres."
+ }
+]

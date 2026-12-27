@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Claude Setup : vue présentateur</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0B0A12; color: #F4F1FB; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+a { color: #C4B5FD; }
+button { font: inherit; color: inherit; background: #1D1A2B; border: 1px solid #4A4366; border-radius: 999px; padding: .5rem 1.1rem; cursor: pointer; }
+button:hover { background: #2A2540; }
+button:focus-visible, a:focus-visible { outline: 3px solid #FB923C; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+main { height: 100%; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 1rem 1.25rem; padding: 1rem 1.25rem; }
+header, footer { grid-column: 1 / -1; display: flex; gap: 1rem; align-items: center; }
+header h1 { font-size: 1.1rem; margin: 0; flex: 1; }
+.chrono { font-variant-numeric: tabular-nums; font-size: 1.7rem; font-weight: 600; color: #FDBA74; }
+#compteur { font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.courante { min-height: 0; display: grid; align-items: start; }
+.cote { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1rem; min-height: 0; }
+.cote h2 { margin: 0 0 .5rem; font-size: .95rem; font-weight: 600; color: #BDB2DA; }
+.suivante { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1rem; } .suivante h2 { grid-column: 1 / -1; }
+.suivante p { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+.note { overflow: auto; background: #15121F; border: 1px solid #3A3452; border-radius: 12px; padding: 1.1rem 1.25rem; }
+#note { font-size: 1.45rem; line-height: 1.5; white-space: pre-wrap; }
+footer { justify-content: center; }
+@media (max-width: 820px) { main { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } header { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Claude Setup : vue présentateur</h1>
+    <span id="compteur" aria-live="polite"></span>
+    <span class="chrono" id="chrono" role="timer" aria-label="Temps écoulé">00:00</span>
+  </header>
+  <div class="courante"><img id="courante" alt=""></div>
+  <div class="cote">
+    <section class="suivante"><h2>Ensuite</h2><img id="suivante" alt=""><p id="titre-suivant"></p></section>
+    <section class="note" tabindex="0" aria-label="Note"><h2>Note</h2><div id="note"></div></section>
+  </div>
+  <footer>
+    <button id="prec" aria-label="Slide précédente">&larr;</button>
+    <button id="suiv" aria-label="Slide suivante">&rarr;</button>
+    <button id="raz">Remettre le chrono à zéro</button>
+    <a href="index.html" target="ottho-diapo">Ouvrir le diaporama</a>
+  </footer>
+</main>
+<script>
+const SLIDES = [{"src": "slides/m02-couverture.webp", "titre": "Ta première page, sans écrire de code", "note": "Annoncer les deux fichiers de fin de module : CLAUDE.md et parfums.html. Rien d'autre à retenir pour l'instant."}, {"src": "slides/m02-cas-fictif.webp", "titre": "Natura Fizz n'existe pas, et c'est voulu", "note": "Dire pourquoi : on ose davantage sur un cas inventé, et tout le monde compare le même résultat."}, {"src": "slides/m02-int-dossier.webp", "titre": "Un dossier, une demande, une page", "note": "Transition. Vérifier que tout le monde a son dossier natura-fizz ouvert."}, {"src": "slides/m02-un-dossier.webp", "titre": "Un dossier, un projet, une mémoire", "note": "Ouvrir Claude au mauvais endroit est la première cause de « il ne trouve pas mes fichiers »."}, {"src": "slides/m02-boucle.webp", "titre": "Demander, regarder, corriger", "note": "Insister sur l'étape 2 : la réponse de Claude décrit son travail, la page le montre."}, {"src": "slides/m02-deux-ouvertures.webp", "titre": "Ta page s'ouvre de deux façons", "note": "localhost veut dire « cet ordinateur ». Un lien localhost envoyé à un ami ne marche pas chez lui."}, {"src": "slides/m02-int-main.webp", "titre": "Garder la main", "note": "Claude agit sur de vrais fichiers. Annoncer la partie : décider ce qu'il fait seul, revenir en arrière, choisir le modèle, surveiller la consommation."}, {"src": "slides/m02-modes.webp", "titre": "Quatre modes de permission", "note": "Mesuré dans la documentation le 27 décembre 2026 : une session neuve démarre en Auto. Faire appuyer tout le monde sur Maj+Tab et lire la ligne sous la saisie."}, {"src": "slides/m02-rewind.webp", "titre": "Une bêtise ? /rewind", "note": "Rappeler la limite : un fichier que Claude n'a jamais modifié, supprimé par une commande du terminal, ne revient pas. Never mind ramène à la liste sans rien changer."}, {"src": "slides/m02-modele.webp", "titre": "Le bon modèle dépend de la tâche", "note": "Le défaut et les noms changent : renvoyer à /model."}, {"src": "slides/m02-effort.webp", "titre": "Plus d'effort : plus fouillé, plus lent", "note": "Demander à la salle où placer « corrige une faute » puis « trouve pourquoi la page est cassée »."}, {"src": "slides/m02-usage.webp", "titre": "/usage montre ce qu'il te reste", "note": "Le montant estimé en dollars ne correspond pas à une facture quand on a un abonnement."}, {"src": "slides/m02-int-demander.webp", "titre": "Bien demander", "note": "La page existe. La suite : obtenir la bonne page du premier coup, avec des demandes plus courtes."}, {"src": "slides/m02-quatre-morceaux.webp", "titre": "But, contexte, contraintes, preuve", "note": "Montrer que la preuve est le morceau le plus souvent oublié."}, {"src": "slides/m02-moins-de-regles.webp", "titre": "Moins de règles, plus de but", "note": "Source : article d'Anthropic du 24 juillet 2026, plus de 80 % des consignes internes de Claude Code retirées sans perte mesurable sur leurs tests de code."}, {"src": "slides/m02-plan.webp", "titre": "Lire d'abord, modifier ensuite", "note": "Dans une fenêtre large, /plan peut ouvrir un panneau à droite : ne pas appuyer sur Entrée, le plan partirait, et Claude garde le mode en cours. D'où l'entrée par le terminal."}, {"src": "slides/m02-int-memoire.webp", "titre": "Une mémoire pour la marque", "note": "Demander à la salle : qui a déjà répété la même consigne trois jours de suite ? C'est ce que cette partie règle."}, {"src": "slides/m02-nouvelle-session.webp", "titre": "Nouvelle session : la consigne a disparu", "note": "Textes réels obtenus pendant nos essais. La deuxième session n'avait pas ouvert le brief."}, {"src": "slides/m02-regle-verifiable.webp", "titre": "« Accrocheur », ça se vérifie ?", "note": "Poser la question à voix haute : peux-tu répondre oui ou non en regardant la page ? Ne donner aucun chiffre ici : chacun mesure l'écart à la fin du module."}, {"src": "slides/m02-global-local.webp", "titre": "Global : toi. Local : le projet.", "note": "Test simple : si la règle serait fausse dans un autre projet, elle est locale."}, {"src": "slides/m02-claude-md.webp", "titre": "Une mémoire courte, relue chaque fois", "note": "Le fichier entier tient à l'écran. À la fin du module, il aura quatre règles : ne pas montrer les deux autres maintenant."}, {"src": "slides/m02-int-session.webp", "titre": "Tenir la session", "note": "Une session longue finit par se brouiller. Montrer comment la résumer, la vider et la retrouver demain."}, {"src": "slides/m02-contexte.webp", "titre": "Le contexte se remplit à chaque message", "note": "Chaque message renvoie toute la conversation. Une session qui traîne coûte plus."}, {"src": "slides/m02-compact-clear.webp", "titre": "/compact résume, /clear repart à vide", "note": "Corriger l'idée reçue : /clear ne supprime rien."}, {"src": "slides/m02-reprendre.webp", "titre": "Demain, reprends où tu t'es arrêté", "note": "Faire nommer la session du jour avant la pause."}, {"src": "slides/m02-int-montrer.webp", "titre": "Montrer, parler, suivre", "note": "Jusqu'ici, tout passait par le clavier. Annoncer les autres façons de parler à Claude : l'image, la voix, Chrome, le téléphone."}, {"src": "slides/m02-image.webp", "titre": "Montre l'image au lieu de la décrire", "note": "Faire essayer avec la capture de essais/bonjour.html."}, {"src": "slides/m02-telephone.webp", "titre": "Ton téléphone suit la session", "note": "Le travail reste sur l'ordinateur. Le téléphone est une fenêtre."}, {"src": "slides/m02-int-outils.webp", "titre": "Skills et MCP, première approche", "note": "Première approche seulement. Les skills et les MCP reviennent dans les modules suivants, avec de vrais cas."}, {"src": "slides/m02-skill.webp", "titre": "Une skill se charge quand il le faut", "note": "La première skill s'écrit au module Commandes CLI. Ici on reconnaît la forme."}, {"src": "slides/m02-mcp.webp", "titre": "Un MCP relie Claude à un autre outil", "note": "Rien à brancher aujourd'hui. Le premier MCP utile arrive avec le CRM de Natura Fizz."}, {"src": "slides/m02-lire-avant.webp", "titre": "Lis avant d'installer", "note": "Une skill donne des instructions à Claude sur ton ordinateur. Lire prend deux minutes."}, {"src": "slides/m02-exercice.webp", "titre": "Donne une mémoire à la marque", "note": "Laisser les participants comparer leurs mesures avant de donner les nôtres."}];
+const canal = "BroadcastChannel" in window ? new BroadcastChannel("ottho-mastery-02") : null;
+const el = (id) => document.getElementById(id);
+const depuisAdresse = () => { const n = parseInt(location.hash.slice(1), 10); return n >= 1 && n <= SLIDES.length ? n - 1 : 0; };
+let i = depuisAdresse();
+function aller(n, diffuser = true) {
+  i = Math.max(0, Math.min(SLIDES.length - 1, n));
+  history.replaceState(null, "", "#" + (i + 1));
+  afficher();
+  if (diffuser) canal?.postMessage({ i });
+}
+function image(cible, s) { cible.src = s.src; cible.alt = s.titre; }
+function precharger() { for (const n of [i + 1, i + 2, i - 1]) if (SLIDES[n]) new Image().src = SLIDES[n].src; }
+if (canal) {
+  canal.onmessage = ({ data }) => {
+    if (data.demande) canal.postMessage({ i });
+    else if (Number.isInteger(data.i)) aller(data.i, false);
+  };
+  if (!location.hash) canal.postMessage({ demande: true }); // une fenêtre ouverte en cours de route rejoint l'autre
+}
+addEventListener("hashchange", () => aller(depuisAdresse()));
+addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === " " && e.target.closest("button, a")) return; // Espace active le bouton choisi au clavier
+  const pas = { ArrowRight: i + 1, ArrowDown: i + 1, PageDown: i + 1, " ": e.shiftKey ? i - 1 : i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, PageUp: i - 1, Home: 0, End: SLIDES.length - 1 }[e.key];
+  if (pas === undefined) return;
+  e.preventDefault();
+  aller(pas);
+});
+el("prec").onclick = () => aller(i - 1);
+el("suiv").onclick = () => aller(i + 1);
+function afficher() {
+  const s = SLIDES[i], n = SLIDES[i + 1];
+  image(el("courante"), s);
+  el("suivante").hidden = !n;
+  if (n) image(el("suivante"), n);
+  el("titre-suivant").textContent = n ? n.titre : "Fin du module.";
+  el("note").textContent = s.note;
+  el("compteur").textContent = (i + 1) + " / " + SLIDES.length;
+  document.title = "Notes " + (i + 1) + ". " + s.titre;
+  precharger();
+}
+let debut = Date.now();
+const heure = () => { const s = Math.floor((Date.now() - debut) / 1000), d = (v) => String(v).padStart(2, "0"); el("chrono").textContent = (s >= 3600 ? Math.floor(s / 3600) + ":" : "") + d(Math.floor(s / 60) % 60) + ":" + d(s % 60); };
+el("raz").onclick = () => { debut = Date.now(); heure(); };
+setInterval(heure, 500);
+afficher();
+</script>
+</body>
+</html>
